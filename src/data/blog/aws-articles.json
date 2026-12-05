@@ -1,5 +1,10 @@
 [
   {
+    "id": "ergo",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/ergo/",
+    "publishedAt": "2026-12-03"
+  },
+  {
     "id": "1m-evals-lessons",
     "externalUrl": "https://aws.amazon.com/jp/blogs/news/1m-evals-lessons/",
     "publishedAt": "2026-11-18"
