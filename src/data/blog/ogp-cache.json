@@ -89,6 +89,12 @@
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/02/14/ogp.png",
     "publishedAt": "2026-02-20T10:47:15+09:00"
   },
+  "https://aws.amazon.com/jp/blogs/news/ergo/": {
+    "title": "Amazon Ergo が Kiro で利用可能に | Amazon Web Services",
+    "description": "ソフトウェアエンジニアリングとエージェントワークフロー向けのオープンウェイトモデル Amazon Ergo が、Kiro の有料プラン向けに実験的モデルとして提供開始されました。400 トークン/秒超の高速な応答、タスクあたりの低コスト、100 万トークンのコンテキストウィンドウが特長です。得意な用途、提供状況、クレジット乗数 1.2 倍、利用開始の手順を紹介します。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/ergo-ogp.jpg",
+    "publishedAt": "2026-12-03T13:31:53+09:00"
+  },
   "https://aws.amazon.com/jp/blogs/news/faster-smarter-specs/": {
     "title": "Kiro の Spec が速く、そしてスマートになりました | Amazon Web Services",
     "description": "Kiro IDE に 3 つの新機能が追加されました。並列タスク実行では、Spec 内の独立したタスクを依存グラフに基づいて同時実行し、実装時間を大幅に短縮します。クイックプランモードでは、事前の確認質問を通じて要件・設計・タスクを一括生成し、Spec 作成を高速化します。要件分析では、ニューロシンボリック AI を活用して要件の曖昧さや矛盾を自動検出し、実装前に問題を解消できます。",
@@ -266,7 +272,7 @@
   "https://github.com/aws-samples/dify-self-hosted-on-aws": {
     "title": "GitHub - aws-samples/dify-self-hosted-on-aws: Self-host Dify on AWS",
     "description": "Self-host Dify on AWS. Contribute to aws-samples/dify-self-hosted-on-aws development by creating an account on GitHub.",
-    "ogpImage": "https://opengraph.githubassets.com/316150ae31dea4ecbf1b6233f4a2a9bd346fcd8ebdf3e0b658077ea6a6bd8928/aws-samples/dify-self-hosted-on-aws",
+    "ogpImage": "https://opengraph.githubassets.com/0223115df1d84b6b6cfb26d16b1b3118a61506cbfc2cf3b5595e5822758e80b8/aws-samples/dify-self-hosted-on-aws",
     "publishedAt": null
   },
   "https://github.com/yosse95ai/permissions-for-kiro": {
