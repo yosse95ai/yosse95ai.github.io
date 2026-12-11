@@ -5,7 +5,7 @@
 	<atom:link href="https://aws.amazon.com/jp/blogs/news/author/yhiroaky/feed/" rel="self" type="application/rss+xml"/>
 	<link>https://aws.amazon.com/jp/blogs/news/</link>
 	<description/>
-	<lastBuildDate>Wed, 18 Nov 2026 16:10:48 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 03 Dec 2026 04:31:53 +0000</lastBuildDate>
 	<language>ja</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -13,6 +13,46 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Amazon Ergo が Kiro で利用可能に</title>
+		<link>https://aws.amazon.com/jp/blogs/news/ergo/</link>
+		
+		<dc:creator><![CDATA[吉村 弘明]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 04:31:53 +0000</pubDate>
+				<category><![CDATA[Developer Tools]]></category>
+		<category><![CDATA[Kiro]]></category>
+		<guid isPermaLink="false">b6fd8e3a007664e0e092d5158fbc08f2c984a8a5</guid>
+
+					<description>ソフトウェアエンジニアリングとエージェントワークフロー向けのオープンウェイトモデル Amazon Ergo が、Kiro の有料プラン向けに実験的モデルとして提供開始されました。400 トークン/秒超の高速な応答、タスクあたりの低コスト、100 万トークンのコンテキストウィンドウが特長です。得意な用途、提供状況、クレジット乗数 1.2 倍、利用開始の手順を紹介します。</description>
+										<content:encoded>&lt;p&gt;本記事は、2026 年 12 月 1 日に Alex Cho、Hardeep Singh、Anuj Jauhari が公開した「&lt;a href="https://kiro.dev/blog/ergo/" target="_blank" rel="noopener noreferrer"&gt;Amazon Ergo is now available in Kiro&lt;/a&gt;」を翻訳したものです。&lt;/p&gt; 
+&lt;p&gt;&lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/ergo-launch.gif"&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/ergo-launch.gif" alt="" width="1020" height="574" class="alignnone size-full wp-image-201735"&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;動画を GIF に変換して掲載しています。鮮明な動画は&lt;a href="https://kiro.dev/blog/ergo/" target="_blank" rel="noopener noreferrer"&gt;原文記事&lt;/a&gt;を参照してください。&lt;/p&gt; 
+&lt;details id="video-transcript-ergo-launch" style="width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;border: 0"&gt; 
+ &lt;summary&gt;動画の内容（テキスト版）&lt;/summary&gt; 
+ &lt;p&gt;ステップごとの説明: タイトルカードに「Amazon Ergo」と表示され、キャッチコピー「ソフトウェアエンジニアリングとエージェントワークフロー向けのフロンティアのオープンウェイトモデル」、続いて「Kiro で実験的プレビューとして順次提供開始」が、Kiro のゴーストマスコットの横に表示されます。「タスクあたりのコストの低さ」というラベルのカードには「より多くの試行を。より少ない支出で。」「Amazon Ergo は高速なタスク完了とタスクあたりのコストの低さを実現するため、再試行も無理なく行えます」と表示され、数値として 1.2 倍 (Kiro のクレジット乗数) と 1M (トークンのコンテキストウィンドウ) が示されます。その横には「同じ課題に対する 3 つのアプローチ」というタイトルのチャートがあり、フロンティアモデルが 1 回の長くコストの高い試行で時間をかけて課題を解く様子、能力の低いモデルが 4 回失敗して「未解決」で終わる様子、Amazon Ergo が短い失敗を 2 回重ねたあと、より低いコストで解決する様子が描かれます。脚注には「説明用の比較であり、縮尺は正確ではありません。出典: Amazon FMR, AI SWE (FMR-Bench)」とあります。「エージェントが並列で作業」というラベルの Kiro Crew では、複数のセッションが同時に動いています。その中の「課金サービスを Java 21 にモダナイズ」は、Amazon Ergo で 2 時間 14 分実行されています。メッセージボックスでは Amazon Ergo が選択されており、続いて 15 ファイルが変更されたマージ済みのプルリクエストが表示されます。「高速なタスク完了」というラベルのカードには「複数ステップのタスクを、いち早く完了。」「速度は推論とツール利用のあらゆるサイクルで積み重なるため、複数ステップの作業をより早く終えられます」と表示され、数値として 400 (1 秒あたりの出力トークン数) と 1.5 倍 (Kimi K3.1 Pro よりタスクあたりで高速) が示されます。「機能を最初から最後まで構築」というチェックリストでは、機能の計画、42 個のソースファイルの読み取り、API エンドポイントの作成、ユニットテストの追加、プルリクエストの作成の各項目にチェックが入ります。同時に、AI SWE (FMR-Bench) でのタスクあたりの所要時間を競うレースでは、Amazon Ergo が Kimi K3.1 Pro より先にゴールし、「1.5 倍高速」と表示されます。「コードの前に計画を立てるスペック」というラベルの Kiro IDE では、スペックの tasks.md にある実装計画が表示されます。チャットパネルでは Amazon Ergo が選択されており、2,418 ファイルのコードベースを読み込み、MCP ツールを使い、最初のタスク「バックエンド API の基盤をセットアップ」を開始します。続くカードには「バグを見つけて、すばやく直す。」「スタックトレースを読み、原因をたどり、修正を適用します。各ループがすぐに戻ってくるため、問題に集中し続けられます」と表示されます。テストを実行すると、cart.ts で「TypeError: Cannot read properties of undefined (reading ‘total’)」というエラーで失敗します。修正では、プロモーションがない場合に割引の行が 0 にフォールバックするよう変更され、再実行すると 2.3 秒後に 12 件のテストが成功し、「修正済み」のラベルが表示されます。74.2% という数値には「DeepSWE pass@1、米国のオープンウェイトモデルで第 1 位」と添えられています。「ブラウザタスクを素早く完了」というラベルの Kiro Web では、Amazon Ergo を選択したうえで「ステージング環境を開き、Safari のログインバグを再現して修正して」というプロンプトを受け取り、ステップの表で結果を報告します。内容は、ステージングのログインを開く (完了)、リダイレクトループを再現する (確認済み)、SAML コールバックにパッチを当てる (PR #1)、ブラウザで再テストする (成功) です。次のカードには「スイートを実行。集中を切らさない。」「Kiro は変更のたびにテストを実行し、失敗した箇所を修正します。作業の流れを妨げません」と表示され、5 つのテストファイルが成功して「120 passed · 0 failed」で終わり、「マージ可能」のラベルが付きます。カウンターは、AI SWE (FMR-Bench) でのタスクあたりの平均である 14.3 分に達します。「ターミナルからの高速な修正」というラベルの Kiro CLI では、Kiro CLI V3 のウェルカム画面が表示されます。ユーザーが /model を実行してモデルを Amazon Ergo に設定し、決済サービスを Node 22 に移行してテストを実行するよう依頼します。CLI は、14 ファイルを Node 22 の API に更新し、212 件のテストが 38 秒で成功したと報告します。動画は「質の高いソフトウェアをリリースしよう。kiro.dev から始めましょう」で終わり、その後 Kiro のロゴが表示されます。&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;p&gt;&lt;a href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener noreferrer"&gt;Amazon Ergo&lt;/a&gt; は、ソフトウェアエンジニアリングとエージェントワークフロー向けの新しいフロンティアのオープンウェイトモデルです。本日より、有料プランのお客様向けの実験的モデルとして Kiro で順次提供を開始します。モデルを選べることは、Kiro の設計において常に重視してきた点です。機能、速度、コストの観点から各タスクに合ったモデルを選べます。どのモデルが実装を担当しても、Kiro は同じスペック、ステアリング、チェックによってワークフローの他の部分を安定して保ちます。Ergo は、この選択肢に高速でコスト効率に優れたオープンウェイトのモデルを加えます。対話的な作業に十分な速さがあり、難しい課題にエージェントのチームを投入できるだけの手頃さも備えています。&lt;/p&gt; 
+&lt;p&gt;&lt;span id="more-201730"&gt;&lt;/span&gt;&lt;/p&gt; 
+&lt;h2 id="what-you-get-with-amazon-ergo-in-kiro"&gt;Kiro で Amazon Ergo を使うと得られるもの&lt;/h2&gt; 
+&lt;p&gt;Kiro でのエージェント作業は、推論、ツール呼び出し、チェックを繰り返すサイクルです。Ergo の高速な応答は、このサイクルの 1 周ごとの時間を短縮します。そのため、対話的なセッションでは集中を保て、長時間のエージェント実行はより早く終わります。複数のエージェントを並列で実行したり、難しい修正にエージェントがもう一度挑戦したりすることも現実的になります。&lt;a href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener noreferrer"&gt;Ergo&lt;/a&gt; の 100 万トークンのコンテキストウィンドウには、ステアリングファイルやセッション履歴とあわせて、コードベースの大部分を収められます。&lt;/p&gt; 
+&lt;h2 id="built-for-speed"&gt;速度を重視した設計&lt;/h2&gt; 
+&lt;p&gt;エージェントにより大きな課題を任せるほど、タスク完了までの時間は重要になります。複数ステップのタスクでは推論とツール利用を何度も繰り返すため、応答が遅いとすべてのラウンドで遅延が積み重なります。Ergo の速度は、モデル、ハードウェア、ソフトウェアを一体で設計することで実現しており、&lt;a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer"&gt;1 秒あたり 400 を超える出力トークン&lt;/a&gt;で動作します。&lt;/p&gt; 
+&lt;p&gt;この速度は、タスク全体の完了時間にも表れます。&lt;a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer"&gt;AI SWE&lt;/a&gt; は、Amazon のさまざまな事業から集めた実世界のソフトウェアエンジニアリングタスクで構成される、学習に使っていない評価セットです。この評価セットで、Ergo のタスクあたりの平均所要時間は 14.3 分です。Ergo は Kimi K3.1 Pro の 1.5 倍の速さでタスクを完了し、コストは約 10% 低くなっています。同じ評価セットでのスコアは 65.4% で、テストしたオープンウェイトモデルの中で最高の結果です。&lt;/p&gt; 
+&lt;h2 id="low-cost-per-task"&gt;タスクあたりのコストの低さ&lt;/h2&gt; 
+&lt;p&gt;エージェントを使った作業では、トークンあたりの価格は全体の一部にすぎません。推論や再試行を含めた、成功に至るまでの総コストが判断の基準になります。主要なフロンティアモデルはほとんどのタスクを解決できますが、遅く高価になりがちです。能力の低いモデルは失敗する頻度が高く、そのたびに時間とターンを無駄にします。どちらのタイプのモデルでも、試行回数を増やすと、通常は結果がそれほど良くならないままコストだけが増えます。Ergo は状況を一変させます。高速かつ低コストであるため、エージェントは再試行のコストを負担できるようになり、Kiro では、費用を膨らませることなく、厄介なバグや大規模なリファクタリングに対してさまざまなアプローチを試すことができます。&lt;/p&gt; 
+&lt;h2 id="when-to-choose-ergo"&gt;Ergo を選ぶ場面&lt;/h2&gt; 
+&lt;p&gt;Ergo が特に得意とするのは、テキストベースのソフトウェアエンジニアリングとエージェントワークフローです。これらのワークフローでは、エージェントが問題を推論し、アクションを計画し、ツールを呼び出して結果を確認します。Ergo が受け付ける入力はテキストのみです。スクリーンショットやモックアップから始まるタスクでは、別のモデルを選んでください。&lt;/p&gt; 
+&lt;p&gt;速度が集中を保つ助けになる作業では、Ergo を選びましょう。たとえば、新しいアイデアのプロトタイピング、デバッグ、コード変更のテストです。構築やモダナイゼーションの作業にも適しています。具体的には、新しいプロダクト機能やバックエンドの開発、既存コードのリファクタリングや移行、デプロイの自動化、運用上の問題のトラブルシューティングなどです。複数のエージェントが大きなタスクを分担する場合、高速なターンとタスクあたりのコストの低さが、すべてのエージェントで積み重なります。そのため Ergo は、エージェントのチームに自然に合う選択肢です。&lt;/p&gt; 
+&lt;h2 id="availability-and-pricing"&gt;提供状況と料金&lt;/h2&gt; 
+&lt;p&gt;Amazon Ergo は、すべての Kiro クライアントで&lt;a href="https://kiro.dev/docs/models/available-models/#model-lifecycle" target="_blank" rel="noopener noreferrer"&gt;実験的サポート&lt;/a&gt;として、プレビュー提供されています。利用できるのは Pro、Pro+、Pro Max、Power の各サブスクライバーと Kiro のエンタープライズユーザーです。プレビュー期間中はアクセスが制限されます。Free プランでは利用できません。推論は米国のジオグラフィでのみ実行されます。クレジット乗数は 1.2 倍です。&lt;/p&gt; 
+&lt;h2 id="getting-started"&gt;はじめましょう&lt;/h2&gt; 
+&lt;p&gt;最新のモデル一覧を読み込むには、IDE または CLI を再起動してください。Crew の場合は &lt;code&gt;kirocrew restart&lt;/code&gt; を実行します。Kiro Web の場合は、ブラウザで画面を更新します。その後、モデルセレクターから &lt;u&gt;Amazon Ergo&lt;/u&gt; を選ぶか、CLI で &lt;code&gt;/model&lt;/code&gt; を実行します。&lt;/p&gt; 
+&lt;p&gt;Ergo は Kiro に加わったばかりで、皆さんが Ergo で何を作るのかを楽しみにしています。何度も立ち戻っているバグに向けてみたり、先延ばしにしてきた移行作業をエージェントのチームに任せてみたりして、結果をお聞かせください。モデルの詳細は &lt;a href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener noreferrer"&gt;Ergo の製品ページ&lt;/a&gt;をご覧ください。&lt;/p&gt; 
+&lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
+					
+		
+		
+			</item>
+		<item>
 		<title>100 万回の評価から得られた教訓</title>
 		<link>https://aws.amazon.com/jp/blogs/news/1m-evals-lessons/</link>
 		
@@ -39,7 +79,7 @@
  &lt;li&gt;&lt;u&gt;ライブシグナルで信頼性を築く。&lt;/u&gt;静的なベンチマークから動的なベンチマークへ移行する際に使うシグナルは、ベンチマークを顧客のユースケースに近づけるのに役立ちます。それでも、測定している次元の外にある理由で、顧客のペインポイントを見逃す可能性があります。ベンチマークがカテゴリー、ドメイン、言語、タスクの長さ（horizon）の点で顧客と一致していても、顧客の体験を反映していないことがあります。理由としては、ベンチマークが飽和している、カテゴリーの粒度が十分に細かくなかった、シナリオ自体に関連するその他の要因がある、などが考えられます。どのシナリオを実行するかに加えて、ベンチマークをどのように実行するかによっても、顧客のペインポイントを見逃すリスクがあります。モデルの選択、思考レベル、ツールの選択、クライアントの設定などはすべてエージェントの品質に影響します。顧客がこれらを評価では見落としかねない方法で設定している可能性があります。私たちの選定プロセスにより、顧客の体験を代表する可能性が高いベンチマークに焦点を当てられます。しかし最終的には、実際の顧客の体験が信頼できる情報源です。ジェフ・ベゾスはかつて “When the data and the anecdotes disagree, the anecdotes are usually right.”（データと逸話が食い違っているときは、たいてい逸話のほうが正しい）と述べました。ライブシグナルで信頼性を築く背景には、この考え方があります。アンケートや集約した満足度評価のデータと、ユーザーとの対話から得た逸話を使います。社外の顧客へのアンケートや対話も使い、社内ユーザーが同様の体験をしていることを確認します。これにより、評価システム自体を継続的に評価し、データが実際の顧客のシグナルと一致していることを確かめられます。&lt;/li&gt; 
 &lt;/ol&gt; 
 &lt;div id="attachment_200430" style="width: 810px" class="wp-caption aligncenter"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/11/18/1m-evals-lessons-evaluation-cycle.jpg"&gt;&lt;img aria-describedby="caption-attachment-200430" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/11/18/1m-evals-lessons-evaluation-cycle.jpg" alt="Kiro が評価の信頼性を保つ方法：4 ステップの評価サイクル" width="800" height="721" class="size-full wp-image-200430"&gt;&lt;/a&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/11/18/1m-evals-lessons-evaluation-cycle.jpg"&gt;&lt;img aria-describedby="caption-attachment-200430" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/11/18/1m-evals-lessons-evaluation-cycle.jpg" alt="Kiro が評価の信頼性を保つ方法：4 ステップの評価サイクル" width="800" height="721" class="size-full wp-image-200430"&gt;&lt;/a&gt;
  &lt;p id="caption-attachment-200430" class="wp-caption-text"&gt;Kiro の評価サイクルを 4 つのステップで示したフローチャート。ユーザーがフィードバックを提供し、ライブシグナルがアンケートと評価を通じてデータを収集し、オフラインベンチマークが 3 つのレイヤーでパフォーマンスを測定し、Kiro の改善が得られた知見に基づいて問題を修正する。&lt;/p&gt;
 &lt;/div&gt; 
 &lt;h3 id="a-real-measurement"&gt;実際の測定&lt;/h3&gt; 
@@ -805,253 +845,6 @@ aws-healthomics-tools run_analyzer &amp;lt;RUN_ID&amp;gt; -o Pacbio-WGS-run_anal
   &lt;/div&gt; 
   &lt;h3 class="lb-h4"&gt;Rajesh Sukumaran&lt;/h3&gt; 
   &lt;p&gt;Rajesh は AWS のアジア太平洋・日本地域を担当する HealthTech (ヘルステクノロジー) のシニアパートナーマネージャーです。ヘルスケアとテクノロジーの分野で 20 年以上の経験を持ち、AWS パートナーと協働してヘルスケアの変革を推進するソリューションを提供しています。熱意あるヘルスケア起業家であり、コンピューターエンジニアでもある Rajesh は、INSEAD で MBA を取得しています。&lt;/p&gt; 
- &lt;/div&gt; 
-&lt;/footer&gt; 
-&lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
-					
-		
-		
-			</item>
-		<item>
-		<title>Kiro でライフサイエンス研究を加速する: 100 以上のオープンソースデータベースへの統合 AI インターフェース</title>
-		<link>https://aws.amazon.com/jp/blogs/news/accelerating-life-sciences-research-with-kiro-a-unified-ai-interface-to-100-open-source-databases/</link>
-		
-		<dc:creator><![CDATA[吉村 弘明]]></dc:creator>
-		<pubDate>Thu, 13 Aug 2026 06:19:49 +0000</pubDate>
-				<category><![CDATA[AWS HealthOmics]]></category>
-		<category><![CDATA[Public Sector]]></category>
-		<guid isPermaLink="false">fbdb70935709be34299965646b12b73ab5a66fa9</guid>
-
-					<description>ライフサイエンス研究者は、遺伝子、バリアント、構造、薬剤、疾患を調べるたびに、API や認証、データ形式が異なる何十ものデータベースを行き来する必要があります。本記事では、Kiro を 24 分野・100 以上のデータベースを横断する統合研究インターフェースへと拡張する Kiro power パッケージ「Kiro for Life Sciences」を紹介します。24 のドメイン特化 MCP サーバーとデータベース横断検索、ガイド付きワークフロー、ドメインスキルにより、自然言語での質問から構造化された結果までを一気通貫で得られます。</description>
-										<content:encoded>&lt;p&gt;本記事は 2026 年 6 月 3 日に公開された Edwin Sandanaraj、Dr. Charlie Lee、Maruthi Alamuru による “&lt;a href="https://aws.amazon.com/blogs/publicsector/accelerating-life-sciences-research-with-kiro-a-unified-ai-interface-to-100-open-source-databases/" target="_blank" rel="noopener"&gt;Accelerating life sciences research with Kiro: A unified AI interface to 100+ open source databases&lt;/a&gt;” を翻訳したものです。&lt;/p&gt; 
-&lt;p&gt;&lt;img loading="lazy" class="size-full wp-image-31215 aligncenter" src="https://d2908q01vomqb2.cloudfront.net/9e6a55b6b4563e652a23be9d623ca5055c356940/2026/06/01/Accelerating-life-sciences-research-with-Kiro-A-unified-AI-interface-to-100-open-source-databases.png" alt="Kiro でライフサイエンス研究を加速する: 100 以上のオープンソースデータベースへの統合 AI インターフェース" width="1152" height="576"&gt;&lt;/p&gt; 
-&lt;p&gt;ライフサイエンス分野の研究者は、データ統合という根深い課題に直面しています。たとえば、体細胞変異を創薬可能な標的と結びつけるといった 1 つの調査だけでも、遺伝子のコンテキストを得るために &lt;a href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener"&gt;National Center for Biotechnology Information (NCBI)&lt;/a&gt;、臨床的意義を確認するために &lt;a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener"&gt;ClinVar&lt;/a&gt;、タンパク質の機能を確認するために &lt;a href="https://www.uniprot.org/" target="_blank" rel="noopener"&gt;UniProt&lt;/a&gt;、構造データを得るために &lt;a href="https://www.rcsb.org/" target="_blank" rel="noopener"&gt;Protein Data Bank (PDB)&lt;/a&gt;、相互作用パートナーを確認するために &lt;a href="https://string-db.org/" target="_blank" rel="noopener"&gt;STRING&lt;/a&gt;、化合物の生物活性を確認するために &lt;a href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noopener"&gt;ChEMBL&lt;/a&gt; に問い合わせる必要があるかもしれません。それぞれのデータベースには独自の API、認証方式、データ形式、レート制限があります。研究者は数十のブラウザタブを行き来しながらコンテキストを切り替えるか、API が変更されるたびに壊れるカスタムスクリプトを書くかを強いられているのが現状です。&lt;/p&gt; 
-&lt;p&gt;本記事では、&lt;a href="https://kiro.dev/" target="_blank" rel="noopener"&gt;Kiro&lt;/a&gt; for Life Sciences を紹介します。これは &lt;a href="https://github.com/aws-samples/sample-kiro-power-life-sciences" target="_blank" rel="noopener"&gt;Kiro power パッケージ&lt;/a&gt;で、Kiro を 24 の科学分野にわたる 100 以上のデータベースを横断する統合研究インターフェースへと変貌させます。ポータルでもダッシュボードでもなく、研究者が自然言語で質問を投げると、権威ある情報源から直接引き出された構造化・相互参照された回答を得られる AI アシスト開発環境です。&lt;/p&gt; 
-&lt;h2&gt;データサイロが発見のスピードを鈍らせる&lt;/h2&gt; 
-&lt;p&gt;&lt;em&gt;BRCA1&lt;/em&gt; のバリアントを研究する計算生物学者は、昨今、次のような作業を行う必要があるかもしれません。&lt;/p&gt; 
-&lt;ol&gt; 
- &lt;li&gt;NCBI Gene で基本的なアノテーションを検索する。&lt;/li&gt; 
- &lt;li&gt;UniProt からアミノ酸配列を取得する。&lt;/li&gt; 
- &lt;li&gt;ClinVar で病的バリアントを確認する。&lt;/li&gt; 
- &lt;li&gt;PDB または AlphaFold で立体構造を調べる。&lt;/li&gt; 
- &lt;li&gt;STRING で相互作用パートナーを探す。&lt;/li&gt; 
- &lt;li&gt;疾患との関連を調べるために &lt;a href="https://www.ncbi.nlm.nih.gov/omim" target="_blank" rel="noopener"&gt;OMIM&lt;/a&gt; と相互参照する。&lt;/li&gt; 
- &lt;li&gt;集団における頻度を確認するために &lt;a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener"&gt;gnomAD&lt;/a&gt; を調べる。&lt;/li&gt; 
- &lt;li&gt;そのパスウェイを標的とする化合物を ChEMBL で検索する。&lt;/li&gt; 
-&lt;/ol&gt; 
-&lt;p&gt;これで 1 つの遺伝子につき、8 つのデータベース、8 つの認証フロー、8 種類の結果フォーマットです。これがバリアントごと、プロジェクトごとに積み重なっていきます。認知負荷は非常に大きく、重要なクロスリファレンスを見落とすリスクも現実的な問題として存在します。&lt;/p&gt; 
-&lt;h2&gt;ソリューション概要: Kiro for Life Sciences&lt;/h2&gt; 
-&lt;p&gt;Kiro for Life Sciences は、Kiro power とモジュラーな &lt;a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener"&gt;Model Context Protocol (MCP)&lt;/a&gt; サーバーを組み合わせたアーキテクチャを採用しています。中心となる power がハブとして機能し、オンボーディングダッシュボード、検索可能なリソースカタログ、認証情報マネージャー、ドメインスキル、ガイド付きワークフローを提供します。実際のデータベース接続は、独立してデプロイ・設定可能な 24 のドメイン特化 MCP サーバーが担当します。&lt;/p&gt; 
-&lt;p&gt;このソリューションは、次の主要なアーキテクチャ設計判断に基づいて構築されています。&lt;/p&gt; 
-&lt;ul&gt; 
- &lt;li&gt;&lt;u&gt;設計上のモジュール性&lt;/u&gt; – 必要なサーバーだけをインストールできます。プロテオミクス研究室に生態学用サーバーは不要です。各サーバーは独立した Python パッケージとして提供されます。&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;認証情報の一元管理&lt;/u&gt; – API キーは mcp.json に一度設定するだけです。認証情報マネージャーがトークンの更新、レート制限、エクスポネンシャルバックオフを用いたリトライロジックを処理します。&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;データベース横断検索&lt;/u&gt; – 1 つの質問を投げるだけで、複数のデータベースから同時に回答を得られます。手動でのオーケストレーションは不要です。&lt;/li&gt; 
-&lt;/ul&gt; 
-&lt;h2&gt;カバー範囲の全体像&lt;/h2&gt; 
-&lt;p&gt;次の表は、各ドメインにおいてどのデータベースやツールがカバー範囲となっているかを示しています。&lt;/p&gt; 
-&lt;table border="3"&gt; 
- &lt;thead&gt; 
-  &lt;tr&gt; 
-   &lt;th&gt;ドメイン&lt;/th&gt; 
-   &lt;th&gt;データベースおよびツール&lt;/th&gt; 
-   &lt;th&gt;ツール数&lt;/th&gt; 
-  &lt;/tr&gt; 
- &lt;/thead&gt; 
- &lt;tbody&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;ゲノミクスおよびシーケンシング&lt;/td&gt; 
-   &lt;td&gt;NCBI、Ensembl、ClinVar、gnomAD、&lt;a href="https://cancer.sanger.ac.uk/cosmic/login" target="_blank" rel="noopener"&gt;COSMIC&lt;/a&gt;、&lt;a href="https://www.ncbi.nlm.nih.gov/snp/" target="_blank" rel="noopener"&gt;dbSNP&lt;/a&gt;、&lt;a href="https://www.encodeproject.org/" target="_blank" rel="noopener"&gt;ENCODE&lt;/a&gt;、&lt;a href="https://www.ncbi.nlm.nih.gov/geo/" target="_blank" rel="noopener"&gt;GEO&lt;/a&gt;、&lt;a href="https://www.ncbi.nlm.nih.gov/sra" target="_blank" rel="noopener"&gt;SRA&lt;/a&gt;、&lt;a href="https://www.ddbj.nig.ac.jp/index-e.html" target="_blank" rel="noopener"&gt;DDBJ&lt;/a&gt;、&lt;a href="https://www.internationalgenome.org/data/" target="_blank" rel="noopener"&gt;1000 Genomes&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;18&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;プロテオミクス&lt;/td&gt; 
-   &lt;td&gt;UniProt、&lt;a href="https://www.ebi.ac.uk/interpro/" target="_blank" rel="noopener"&gt;InterPro&lt;/a&gt;、STRING、PRIDE、&lt;a href="https://www.expasy.org/archives/nextprot" target="_blank" rel="noopener"&gt;neXtProt&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;8&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;構造生物学&lt;/td&gt; 
-   &lt;td&gt;PDB、&lt;a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener"&gt;AlphaFold DB&lt;/a&gt;、&lt;a href="https://www.cathdb.info/" target="_blank" rel="noopener"&gt;CATH&lt;/a&gt;、&lt;a href="https://www.ebi.ac.uk/pdbe/scop/" target="_blank" rel="noopener"&gt;SCOP&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;6&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;臨床および製薬&lt;/td&gt; 
-   &lt;td&gt;OMIM、&lt;a href="https://go.drugbank.com/" target="_blank" rel="noopener"&gt;DrugBank&lt;/a&gt;、ChEMBL、&lt;a href="https://www.clinpgx.org/" target="_blank" rel="noopener"&gt;PharmGKB&lt;/a&gt;、&lt;a href="https://www.opentargets.org/" target="_blank" rel="noopener"&gt;OpenTargets&lt;/a&gt;、&lt;a href="https://clinicaltrials.gov/" target="_blank" rel="noopener"&gt;ClinicalTrials.gov&lt;/a&gt;、&lt;a href="https://www.fda.gov/drugs/drug-approvals-and-databases/fda-adverse-event-reporting-system-faers-database" target="_blank" rel="noopener"&gt;FDA FAERS&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;10&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;ケモインフォマティクス&lt;/td&gt; 
-   &lt;td&gt;&lt;a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"&gt;PubChem&lt;/a&gt;、&lt;a href="https://www.chemspider.com/" target="_blank" rel="noopener"&gt;ChemSpider&lt;/a&gt;、&lt;a href="https://www.rdkit.org/" target="_blank" rel="noopener"&gt;RDKit&lt;/a&gt;、&lt;a href="https://www.swissdock.ch/" target="_blank" rel="noopener"&gt;SwissDock&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;8&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;免疫学&lt;/td&gt; 
-   &lt;td&gt;&lt;a href="https://www.iedb.org/" target="_blank" rel="noopener"&gt;IEDB&lt;/a&gt;、&lt;a href="https://www.immport.org/home" target="_blank" rel="noopener"&gt;ImmPort&lt;/a&gt;、&lt;a href="https://www.imgt.org/" target="_blank" rel="noopener"&gt;IMGT&lt;/a&gt;、&lt;a href="http://www.abysis.org/abysis/" target="_blank" rel="noopener"&gt;abYsis&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;4&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;微生物学およびメタゲノミクス&lt;/td&gt; 
-   &lt;td&gt;&lt;a href="https://www.arb-silva.de/" target="_blank" rel="noopener"&gt;SILVA&lt;/a&gt;、&lt;a href="https://qiime2.org/" target="_blank" rel="noopener"&gt;QIIME 2&lt;/a&gt;、&lt;a href="http://api.metagenomics.anl.gov/api.html" target="_blank" rel="noopener"&gt;MG-RAST&lt;/a&gt;、&lt;a href="https://www.bv-brc.org/" target="_blank" rel="noopener"&gt;BV-BRC&lt;/a&gt;、&lt;a href="https://card.mcmaster.ca/" target="_blank" rel="noopener"&gt;CARD&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;8&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;パスウェイおよび相互作用&lt;/td&gt; 
-   &lt;td&gt;&lt;a href="https://www.genome.jp/kegg/" target="_blank" rel="noopener"&gt;KEGG&lt;/a&gt;、&lt;a href="https://reactome.org/" target="_blank" rel="noopener"&gt;Reactome&lt;/a&gt;、&lt;a href="https://biocyc.org/" target="_blank" rel="noopener"&gt;BioCyc&lt;/a&gt;、&lt;a href="https://www.wikipathways.org/" target="_blank" rel="noopener"&gt;WikiPathways&lt;/a&gt;、&lt;a href="https://www.ebi.ac.uk/intact/" target="_blank" rel="noopener"&gt;IntAct&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;7&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;生態学および環境&lt;/td&gt; 
-   &lt;td&gt;&lt;a href="https://www.gbif.org/" target="_blank" rel="noopener"&gt;GBIF&lt;/a&gt;、&lt;a href="https://iucn.org/resources" target="_blank" rel="noopener"&gt;IUCN&lt;/a&gt;、&lt;a href="https://www.inaturalist.org/" target="_blank" rel="noopener"&gt;iNaturalist&lt;/a&gt;、&lt;a href="https://www.ibol.org/phase1/bold/" target="_blank" rel="noopener"&gt;BOLD&lt;/a&gt;、&lt;a href="https://www.ebi.ac.uk/metagenomics" target="_blank" rel="noopener"&gt;MGnify&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;7&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;分子生物学&lt;/td&gt; 
-   &lt;td&gt;&lt;a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener"&gt;BLAST&lt;/a&gt;、&lt;a href="https://primer3.org/" target="_blank" rel="noopener"&gt;Primer3&lt;/a&gt;、&lt;a href="https://www.ebi.ac.uk/Tools/hmmer/home" target="_blank" rel="noopener"&gt;HMMER&lt;/a&gt;、&lt;a href="https://rebase.neb.com/" target="_blank" rel="noopener"&gt;REBASE&lt;/a&gt;、&lt;a href="https://www.ebi.ac.uk/jdispatcher/msa/clustalo" target="_blank" rel="noopener"&gt;Clustal Omega&lt;/a&gt;&lt;/td&gt; 
-   &lt;td&gt;9&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;その他 14 以上のドメイン&lt;/td&gt; 
-   &lt;td&gt;神経科学、細胞生物学、メタボロミクス、エピゲノミクス、イメージング、農業、ヘルスケア、バイオバンキング、パイプライン、データ標準、AI/ML&lt;/td&gt; 
-   &lt;td&gt;50 以上&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;&lt;u&gt;合計&lt;/u&gt;&lt;/td&gt; 
-   &lt;td&gt;&lt;u&gt;100 以上のデータベースおよびツール&lt;/u&gt;&lt;/td&gt; 
-   &lt;td&gt;&lt;u&gt;250 以上&lt;/u&gt;&lt;/td&gt; 
-  &lt;/tr&gt; 
- &lt;/tbody&gt; 
-&lt;/table&gt; 
-&lt;h2&gt;仕組み&lt;/h2&gt; 
-&lt;p&gt;このインターフェースは、1 つのクエリに対して複数のデータベースから回答を返すよう設計されています。使い始めるには、まず Kiro に次のように尋ねます。&lt;code&gt;TP53 を研究しています。UniProt から配列を取得し、PDB で実験的に決定された構造を探し、AlphaFold で予測構造を確認し、STRING から相互作用パートナーを取得し、InterPro からドメイン構造を表示してください。&lt;/code&gt;&lt;/p&gt; 
-&lt;p&gt;Kiro は 5 つのデータベースへ並列にクエリを発行し、統合されたタンパク質プロファイルを返します。スクリプトを書く必要も、タブを切り替える必要も、フォーマットの調整も不要です。&lt;/p&gt; 
-&lt;h3&gt;データベース横断検索インテリジェンス&lt;/h3&gt; 
-&lt;p&gt;データベース横断検索機能は、インストール済みの MCP サーバーに並列クエリをオーケストレーションし、結果の自動集約とグレースフルデグラデーションを行います。&lt;/p&gt; 
-&lt;table border="3"&gt; 
- &lt;thead&gt; 
-  &lt;tr&gt; 
-   &lt;th&gt;検索タイプ&lt;/th&gt; 
-   &lt;th&gt;並列で問い合わせるデータベース&lt;/th&gt; 
-  &lt;/tr&gt; 
- &lt;/thead&gt; 
- &lt;tbody&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;gene&lt;/td&gt; 
-   &lt;td&gt;NCBI Gene、UniProt、Ensembl、ClinVar、OMIM、Gene Ontology、KEGG、Reactome&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;drug&lt;/td&gt; 
-   &lt;td&gt;DrugBank、ChEMBL、PharmGKB、OpenTargets、PubChem、&lt;a href="https://www.hmdb.ca/" target="_blank" rel="noopener"&gt;HMDB&lt;/a&gt;、CARD&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;protein&lt;/td&gt; 
-   &lt;td&gt;UniProt、PDB、AlphaFold DB、InterPro、STRING、neXtProt、&lt;a href="https://esmatlas.com/about" target="_blank" rel="noopener"&gt;ESM&lt;/a&gt;&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;species&lt;/td&gt; 
-   &lt;td&gt;GBIF、IUCN Red List、BOLD、iNaturalist、NCBI Taxonomy、MGnify&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;metabolite&lt;/td&gt; 
-   &lt;td&gt;HMDB、MetaboLights、METLIN、MassBank、PubChem、KEGG&lt;/td&gt; 
-  &lt;/tr&gt; 
-  &lt;tr&gt; 
-   &lt;td&gt;cell_type&lt;/td&gt; 
-   &lt;td&gt;CellxGene、Single Cell Expression Atlas、Cell Atlas、Allen Brain Atlas&lt;/td&gt; 
-  &lt;/tr&gt; 
- &lt;/tbody&gt; 
-&lt;/table&gt; 
-&lt;h3&gt;ガイド付きのマルチステップワークフロー&lt;/h3&gt; 
-&lt;p&gt;power には 16 個の steering ファイルが含まれています。これらは、ワークスペースのファイルパターンに基づいて自動的に有効化される、段階的なワークフローガイドです。&lt;/p&gt; 
-&lt;ul&gt; 
- &lt;li&gt;&lt;u&gt;バリアントコーリングパイプライン&lt;/u&gt; – &lt;a href="https://aws.amazon.com/healthomics/" target="_blank" rel="noopener"&gt;AWS HealthOmics&lt;/a&gt; を通じて、体細胞または生殖細胞系列のバリアントコーリングをセットアップして実行します。&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;遺伝子と疾患の関連&lt;/u&gt; – ClinVar を OMIM および HPO と相互参照し、バリアントから表現型までを網羅したマップを構築します。&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;化合物スクリーニング&lt;/u&gt; – PubChem で候補を検索し、RDKit で記述子を計算し、ZINC でフィルタリングした上で、分子ドッキングまで実施します。&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;プライマー設計とクローニング&lt;/u&gt; – Primer3 でプライマーを設計し、PrimerBLAST で特異性を検証し、制限酵素解析を行い、最終的なコンストラクトを構築します。&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;マイクロバイオーム解析&lt;/u&gt; – SILVA を用いて分類群を割り当て、QIIME 2 で多様性を評価し、CARD で薬剤耐性遺伝子をプロファイリングします。&lt;/li&gt; 
-&lt;/ul&gt; 
-&lt;p&gt;これらはドキュメントページではありません。Kiro が段階的に手順を辿って実行する実行可能ガイドであり、適切なツールを適切な順序で呼び出します。&lt;/p&gt; 
-&lt;h3&gt;ベストプラクティスを内包したドメインスキル&lt;/h3&gt; 
-&lt;p&gt;10 個のドメインスキルは、作業内容に応じて有効化されるコンテキスト対応のガイダンスを提供します。&lt;/p&gt; 
-&lt;ul&gt; 
- &lt;li&gt;&lt;u&gt;バイオインフォマティクスファイル形式&lt;/u&gt; – FASTA、FASTQ、BAM、VCF、GFF、BED の取り扱いパターン&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;ゲノミクスパイプラインのベストプラクティス&lt;/u&gt; – 再現性のあるワークフローのための WDL、Nextflow、CWL の設計パターン&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;データコンプライアンス&lt;/u&gt; – HIPAA、GDPR、GxP、MIAME、MINSEQE の要件&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;臨床インターオペラビリティ&lt;/u&gt; – FHIR、HL7、OMOP CDM の統合パターン&lt;/li&gt; 
- &lt;li&gt;&lt;u&gt;ケモインフォマティクス&lt;/u&gt; – SMILES または InChI の取り扱い、Lipinski の法則、SAR 解析&lt;/li&gt; 
-&lt;/ul&gt; 
-&lt;p&gt;パイプラインを書いているときには、Kiro は慣例を知っています。患者データを扱っているときには、コンプライアンス要件を知っています。&lt;/p&gt; 
-&lt;h2&gt;例: 1 セッションでバリアントから創薬標的まで&lt;/h2&gt; 
-&lt;p&gt;現実的な研究セッションはこのような形になります。研究者が質問を投げると、ツールが適切なデータベースから自動的に情報を引き出し、回答を返します。&lt;/p&gt; 
-&lt;ol&gt; 
- &lt;li&gt;&lt;code&gt;ClinVar で EGFR の病的バリアントを検索してください&lt;/code&gt;: 臨床的意義付きのバリアント ID を返します。&lt;/li&gt; 
- &lt;li&gt;&lt;code&gt;PDB から EGFR のタンパク質構造を取得してください&lt;/code&gt;: 分解能と手法を含む 1M17 を返します。&lt;/li&gt; 
- &lt;li&gt;&lt;code&gt;ChEMBL における EGFR と薬剤の既知の相互作用を教えてください&lt;/code&gt;: 化合物の生物活性データを返します。&lt;/li&gt; 
- &lt;li&gt;&lt;code&gt;OpenTargets で EGFR の疾患関連を確認してください&lt;/code&gt;: がん種を横断したスコア付きの関連情報を返します。&lt;/li&gt; 
- &lt;li&gt;&lt;code&gt;このリード化合物の ADMET 特性を予測してください&lt;/code&gt;: 溶解度、BBB 透過性、CYP450 の予測を返します。&lt;/li&gt; 
- &lt;li&gt;&lt;code&gt;受容体 1M17 とこのリガンドの SMILES でドッキングジョブを投入してください&lt;/code&gt;: 結合親和性と相互作用する残基を返します。&lt;/li&gt; 
-&lt;/ol&gt; 
-&lt;p&gt;研究者は 1 回の会話の中で 6 つのステップを踏み、6 つのデータベースを検索しました。コンテキストの切り替えも、フォーマット変換も、認証情報の切り替えも不要です。&lt;/p&gt; 
-&lt;h2&gt;何が違うのか&lt;/h2&gt; 
-&lt;p&gt;Galaxy や UCSC Genome Browser のような Web ポータルは強力ですが、特定のドメインに特化しています。1 つのインターフェースで 24 の分野にまたがることはできません。Kiro for Life Sciences は、ライフサイエンスの全ドメインを横断する統合体験を、IDE の内部から直接利用できる形で提供します。&lt;/p&gt; 
-&lt;p&gt;Biopython のようなスクリプトライブラリはプログラマティックなアクセスを提供しますが、データベースごとに統合コードを書き、メンテナンスする必要があります。Kiro が API 呼び出し、ページング、エラー処理、レート制限を処理するため、研究者は配管作業ではなくサイエンスに集中できます。&lt;/p&gt; 
-&lt;p&gt;汎用の AI アシスタントは生物学について議論できますが、データベースに対してライブクエリを実行することはできません。Kiro は認証済みで構造化された API 呼び出しを行い、機械可読な結果、つまり訓練コーパスからの要約ではない実データを返します。&lt;/p&gt; 
-&lt;p&gt;このソリューションが提供する独自の価値は、研究者が平易な言葉で質問を投げられる点にあります。Kiro が問い合わせるべきデータベースを判断し、並列で呼び出しを実行し、認証やリトライを処理し、統合された結果を、コードを書いたりパイプラインを実行したりデータを解析したりする環境と同じ場所で返します。&lt;/p&gt; 
-&lt;h2&gt;計算科学者のためのアーキテクチャ&lt;/h2&gt; 
-&lt;p&gt;各 MCP サーバーは、非同期 HTTP クライアント、エクスポネンシャルバックオフ、構造化されたエラー処理を備えた、独立した Python パッケージとして構築されています。共通の基盤パッケージである life-sciences-common が、すべてのサーバーが継承する HTTP クライアント、リトライロジック、エラー分類を提供するため、あらゆるドメインで一貫した挙動が保証されます。&lt;/p&gt; 
-&lt;p&gt;サーバーは uvx を使って実行可能で、Docker コンテナやインフラストラクチャの管理は不要です。バンドルマニフェストは 24 のサーバーすべてを宣言的に記述しており、ステータスの確認やセットアップの構成を容易にします。Hypothesis を用いたプロパティベーステストが、エッジケースにも耐える堅牢性を提供し、予期せぬ入力に対してもツールが正しく動作するという安心感を与えます。&lt;/p&gt; 
-&lt;p&gt;大規模な計算処理については、AWS HealthOmics 統合により、独自のクラスタインフラストラクチャを管理することなく、nf-core、WDL、CWL のパイプラインを実行できます。&lt;/p&gt; 
-&lt;p&gt;このソリューションは、複数の分野の研究者に次のようなメリットをもたらします。&lt;/p&gt; 
-&lt;p&gt;データベース API ごとにラッパースクリプトを保守しているバイオインフォマティシャンは、その定型コードを廃止し、統合レイヤーを Kiro に任せられます。複数のデータソースを横断して発見を相互参照する必要のある計算生物学者は、これまで 6 つものツールの出力をつなぎ合わせなければ実現できなかったことを、1 回の会話でこなせるようになります。&lt;/p&gt; 
-&lt;p&gt;臨床研究者は、解析環境を離れることなくバリアントを疾患、そして薬剤へとマッピングできるため、調査の一連の流れを 1 か所に集約できます。タンパク質構造を調べたり、プライマーを設計したりしたい実験系の科学者は、もはやプログラマティックな API を学ぶ必要はなく、自然言語で尋ねるだけで済みます。&lt;/p&gt; 
-&lt;p&gt;研究チームにとっては、データベースへの問い合わせを共有・再現可能なアプローチで行えることが、全員が同じツール群から作業できることを意味し、共同研究にありがちな「私のマシンでは動くのに」問題を軽減します。&lt;/p&gt; 
-&lt;h2&gt;導入手順&lt;/h2&gt; 
-&lt;p&gt;power をインストールし、対象ドメインの MCP サーバーを構成して、質問を始めるだけです。オンボーディングダッシュボードには、利用可能なもの、認証情報が必要なもの、すぐに使えるものが表示されます。&lt;/p&gt; 
-&lt;p&gt;次のコードブロックは mcp.json の設定例です。&lt;/p&gt; 
-&lt;pre&gt;&lt;code class="language-json"&gt;{
-  "mcpServers": {
-    "life-sciences-genomics": {
-      "command": "uvx",
-      "args": ["life-sciences-genomics"],
-      "env": {
-        "NCBI_API_KEY": "your-ncbi-api-key"
-      }
-    },
-    "life-sciences-proteomics": {
-      "command": "uvx",
-      "args": ["life-sciences-proteomics"]
-    },
-    "life-sciences-structural": {
-      "command": "uvx",
-      "args": ["life-sciences-structural"]
-    }
-  }
-}&lt;/code&gt;&lt;/pre&gt; 
-&lt;p&gt;結果として、3 つのサーバーが構成され、1 つのチャットインターフェースから NCBI、Ensembl、ClinVar、UniProt、PDB、AlphaFold のほか、さらに十数個のデータベースへすでにクエリを実行できるようになっています。&lt;/p&gt; 
-&lt;h2&gt;まとめ&lt;/h2&gt; 
-&lt;p&gt;ライフサイエンス研究が抱えているのは計算能力の問題ではなく、統合の問題です。データは何百ものデータベースにわたって存在しています。課題は、それらに効率的にアクセスし、正しく相互参照し、しかもプロジェクトごとにカスタムの統合レイヤーを構築せずに実現することです。&lt;/p&gt; 
-&lt;p&gt;Kiro for Life Sciences は、1 つのインターフェース、一元化された認証情報、そして研究者が遺伝子からバリアント、構造、創薬標的、臨床試験まで、数日ではなく数分で辿り着ける 1 つの場所を提供することで、その統合コストを解消します。データベースは引き続き唯一の情報源であり、Kiro が唯一のアクセスポイントとなります。始めるには、24 の MCP サーバー、スキル、steering ファイル、設定例をすべて含む完全な power パッケージを &lt;a href="https://github.com/aws-samples/sample-kiro-power-life-sciences" target="_blank" rel="noopener"&gt;GitHub&lt;/a&gt; でご覧ください。&lt;/p&gt; 
-&lt;h2&gt;著者について&lt;/h2&gt; 
-&lt;footer&gt; 
- &lt;div class="blog-author-box"&gt; 
-  &lt;div class="blog-author-image"&gt; 
-   &lt;img loading="lazy" class="alignleft" src="https://d2908q01vomqb2.cloudfront.net/9e6a55b6b4563e652a23be9d623ca5055c356940/2024/08/20/Edwin_Sandanaraj.jpg" alt="Photo of author" width="125" height="118"&gt; 
-  &lt;/div&gt; 
-  &lt;h3 class="lb-h4"&gt;Edwin Sandanaraj&lt;/h3&gt; 
-  &lt;p&gt;Edwin は Amazon Web Services (AWS) のシニアソリューションアーキテクトです。神経腫瘍学の博士号を持ち、ヘルスケアゲノミクスのデータ管理と解析において 20 年以上の経験を持つ彼は、豊富な知識でアジアパシフィックおよび日本における精密ゲノム医療の取り組みの加速を支援しています。クラウドベースのソリューションを活用した個別化医療の推進を目的に、臨床ゲノミクスとマルチオミクスに強い関心を寄せています。&lt;/p&gt; 
- &lt;/div&gt; 
- &lt;div class="blog-author-box"&gt; 
-  &lt;div class="blog-author-image"&gt; 
-   &lt;img loading="lazy" class="alignleft" src="https://d2908q01vomqb2.cloudfront.net/9e6a55b6b4563e652a23be9d623ca5055c356940/2025/07/16/Picture5-1.jpg" alt="Photo of author" width="125" height="136"&gt; 
-  &lt;/div&gt; 
-  &lt;h3 class="lb-h4"&gt;Dr. Charlie Lee&lt;/h3&gt; 
-  &lt;p&gt;Charlie Lee は AWS のアジアパシフィックおよび日本におけるゲノミクス業界リードで、バイオインフォマティクスを専門とするコンピューターサイエンスの博士号を持っています。バイオインフォマティクス、ゲノミクス、分子診断の分野で 20 年以上の経験を持つ業界リーダーであり、最先端のシーケンシング技術とクラウドコンピューティングによるゲノミクスを通じて、研究の加速とヘルスケアの向上に情熱を注いでいます。&lt;/p&gt; 
- &lt;/div&gt; 
- &lt;div class="blog-author-box"&gt; 
-  &lt;div class="blog-author-image"&gt; 
-   &lt;img loading="lazy" class="alignleft" src="https://d2908q01vomqb2.cloudfront.net/9e6a55b6b4563e652a23be9d623ca5055c356940/2026/06/02/Maruthi.jpg" alt="Photo of author" width="125" height="125"&gt; 
-  &lt;/div&gt; 
-  &lt;h3 class="lb-h4"&gt;Maruthi Alamuru&lt;/h3&gt; 
-  &lt;p&gt;Maruthi は AWS Healthcare and Life Sciences 業界担当のメンバーです。15 年以上にわたり、ライフサイエンスおよびヘルスケア企業が最先端テクノロジーと実世界の成果とのギャップを埋めるのを支援してきました。これにより企業は、創薬の加速、患者体験の再構築、そして生命を変える治療法や製品をこれまでにない速さで市場に届けることができるようになっています。&lt;/p&gt; 
  &lt;/div&gt; 
 &lt;/footer&gt; 
 &lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
