@@ -89,6 +89,12 @@
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/02/14/ogp.png",
     "publishedAt": "2026-02-20T10:47:15+09:00"
   },
+  "https://aws.amazon.com/jp/blogs/news/ergo/": {
+    "title": "Amazon Ergo が Kiro で利用可能に | Amazon Web Services",
+    "description": "ソフトウェアエンジニアリングとエージェントワークフロー向けのオープンウェイトモデル Amazon Ergo が、Kiro の有料プラン向けに実験的モデルとして提供開始されました。400 トークン/秒超の高速な応答、タスクあたりの低コスト、100 万トークンのコンテキストウィンドウが特長です。得意な用途、提供状況、クレジット乗数 1.2 倍、利用開始の手順を紹介します。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/ergo-ogp.jpg",
+    "publishedAt": "2026-12-03T13:31:53+09:00"
+  },
   "https://aws.amazon.com/jp/blogs/news/faster-smarter-specs/": {
     "title": "Kiro の Spec が速く、そしてスマートになりました | Amazon Web Services",
     "description": "Kiro IDE に 3 つの新機能が追加されました。並列タスク実行では、Spec 内の独立したタスクを依存グラフに基づいて同時実行し、実装時間を大幅に短縮します。クイックプランモードでは、事前の確認質問を通じて要件・設計・タスクを一括生成し、Spec 作成を高速化します。要件分析では、ニューロシンボリック AI を活用して要件の曖昧さや矛盾を自動検出し、実装前に問題を解消できます。",
@@ -106,6 +112,12 @@
     "description": "API 仕様とテストの乖離は開発現場の慢性的な課題です。本記事では、エージェント駆動の開発システム Kiro を使い、Swagger/OpenAPI 仕様から axios ベースの HTTP テスト、Express のモックサーバー、モックと実 API を切り替える設定、HTML レポートまでを含む Node.js テストスイートを数秒で自動生成する方法を解説します。Petstore API を例にステアリングファイルの活用、生成されたテスト品質、削除ライフサイクル検証、認証付き内部 API への適応、ヘッドレスモードによる CI/CD 自動再生成まで紹介します。",
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/06/29/ogp-3.png",
     "publishedAt": "2026-06-29T16:27:10+09:00"
+  },
+  "https://aws.amazon.com/jp/blogs/news/hidden-defect-benchmarks/": {
+    "title": "Kiro の評価に使うベンチマークに潜む欠陥をどう見つけるか | Amazon Web Services",
+    "description": "Kiro チームがエージェントの評価に使うベンチマークのタスクに潜む欠陥を、どう見つけて修復しているかを紹介します。ロールアウト前の実行チェックとレッドチーミング、ロールアウト後の診断からなるレフェリーシステムの仕組みと精度、約 20 万件の社内タスクをチェックして得られた知見、Kiro ユーザーにとっての意味を解説します。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-ogp.jpg",
+    "publishedAt": "2026-12-19T12:57:01+09:00"
   },
   "https://aws.amazon.com/jp/blogs/news/hidden-inefficiencies-ai-coding/": {
     "title": "AI コーディングに潜む非効率性とその発見方法 | Amazon Web Services",
@@ -173,6 +185,12 @@
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-ogp.jpg",
     "publishedAt": "2026-10-15T16:40:28+09:00"
   },
+  "https://aws.amazon.com/jp/blogs/news/memory-evals/": {
+    "title": "Kiro メモリの評価フレームワーク: 実環境でのエージェント性能向上とトークン節約 | Amazon Web Services",
+    "description": "Kiro のメモリ機能が実際に役立っているかを測るために構築した、6 つの評価からなるフレームワークを紹介します。オフラインベンチマーク、メモリ監査、メモリチェックリスト、バグバッシュ、ユーザーサーベイ、オンラインメトリクスを、解決タスク数、ユーザー介入の減少、クレジット消費の削減の観点で使い分けます。Svelte の 46 タスクの検証では、メモリありで解決数が 24 から 27 に増え、クレジットは約 20% 減少しました。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/17/memory-evals-ogp.jpg",
+    "publishedAt": "2026-12-18T03:38:32+09:00"
+  },
   "https://aws.amazon.com/jp/blogs/news/minimax-m25-and-glm-5/": {
     "title": "Kiro に MiniMax M2.5 と GLM-5 が追加されました | Amazon Web Services",
     "description": "Kiro に新たに MiniMax M2.5 と GLM-5 の 2 つのオープンウェイトモデルが追加されました。MiniMax M2.5 はクレジット乗数 0.25x の低コストモデルで、SWE-Bench Verified 80.2% を達成し、マルチステップ実装や長時間エージェントセッションに最適です。GLM-5 は 200K コンテキストウィンドウを持つ大規模 MoE モデルで、リポジトリ規模の複雑なアーキテクチャ変更や長期エージェントワークフローに強みを発揮します。両モデルは IDE と CLI から即座に利用可能です。",
@@ -221,6 +239,12 @@
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2025/03/17/webhook_thumb-1.png",
     "publishedAt": "2025-04-09T17:30:32+09:00"
   },
+  "https://aws.amazon.com/jp/blogs/news/small-decision-models/": {
+    "title": "信頼できる小型の意思決定モデルをどう学習するか | Amazon Web Services",
+    "description": "Kiro がツール承認やモデルカスケード、安全性ガードレールに使う、2B、9B、27B の小型意思決定モデルの学習方法を紹介します。評価データの漏洩防止、合成データによる Decision Index の向上、ベンチマーク内の手がかりに頼らず本物のスキルを確認する方法、QK-norm ヘッドによる学習の安定化を解説します。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/17/small-decision-models-ogp.jpg",
+    "publishedAt": "2026-12-19T02:15:28+09:00"
+  },
   "https://aws.amazon.com/jp/blogs/news/software-factory-stability/": {
     "title": "週 1,000 件の PR でもソフトウェアファクトリーを安定させる方法 | Amazon Web Services",
     "description": "Kiro Crew チームが、週 1,000 件のプルリクエストをマージしながら品質を保つ方法を紹介します。人間がすべての行を読まなくても確信を得られるよう、レビューの重大度分け、役割別の AI レビュアー、80 件以上のチェックを 1 つにまとめる PR Readiness 判定、prepare-pr スキルによる自動修正ループ、マージ後のセキュリティ対策へと段階的に発展させた過程を解説します。過剰なエンジニアリングへの対処法も紹介します。",
@@ -266,7 +290,7 @@
   "https://github.com/aws-samples/dify-self-hosted-on-aws": {
     "title": "GitHub - aws-samples/dify-self-hosted-on-aws: Self-host Dify on AWS",
     "description": "Self-host Dify on AWS. Contribute to aws-samples/dify-self-hosted-on-aws development by creating an account on GitHub.",
-    "ogpImage": "https://opengraph.githubassets.com/316150ae31dea4ecbf1b6233f4a2a9bd346fcd8ebdf3e0b658077ea6a6bd8928/aws-samples/dify-self-hosted-on-aws",
+    "ogpImage": "https://opengraph.githubassets.com/0223115df1d84b6b6cfb26d16b1b3118a61506cbfc2cf3b5595e5822758e80b8/aws-samples/dify-self-hosted-on-aws",
     "publishedAt": null
   },
   "https://github.com/yosse95ai/permissions-for-kiro": {
