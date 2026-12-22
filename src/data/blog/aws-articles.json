@@ -1,5 +1,55 @@
 [
   {
+    "id": "hidden-defect-benchmarks",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/hidden-defect-benchmarks/",
+    "publishedAt": "2026-12-19"
+  },
+  {
+    "id": "small-decision-models",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/small-decision-models/",
+    "publishedAt": "2026-12-18"
+  },
+  {
+    "id": "memory-evals",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/memory-evals/",
+    "publishedAt": "2026-12-17"
+  },
+  {
+    "id": "ergo",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/ergo/",
+    "publishedAt": "2026-12-03"
+  },
+  {
+    "id": "1m-evals-lessons",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/1m-evals-lessons/",
+    "publishedAt": "2026-11-18"
+  },
+  {
+    "id": "credit-pooling",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/credit-pooling/",
+    "publishedAt": "2026-11-05"
+  },
+  {
+    "id": "software-factory-stability",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/software-factory-stability/",
+    "publishedAt": "2026-10-28"
+  },
+  {
+    "id": "kiros-new-free-trial-gives-you-500-extra-credits",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/kiros-new-free-trial-gives-you-500-extra-credits/",
+    "publishedAt": "2026-10-28"
+  },
+  {
+    "id": "local-sandboxing",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/local-sandboxing/",
+    "publishedAt": "2026-10-15"
+  },
+  {
+    "id": "cloud-sessions",
+    "externalUrl": "https://aws.amazon.com/jp/blogs/news/cloud-sessions/",
+    "publishedAt": "2026-08-25"
+  },
+  {
     "id": "which-kiro-app-should-i-pick",
     "externalUrl": "https://aws.amazon.com/jp/blogs/news/which-kiro-app-should-i-pick/",
     "publishedAt": "2026-08-17"
