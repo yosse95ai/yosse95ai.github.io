@@ -147,7 +147,8 @@ const items = images
     align-items: flex-start;
   }
 
-  .photo-col {
+  /* .photo-col は JS で動的生成され data-astro-cid-* が付かないため :global() が必須 */
+  .photo-grid > :global(.photo-col) {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;

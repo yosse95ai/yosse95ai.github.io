@@ -172,6 +172,26 @@ section('Gallery のレイアウト方式');
   } else {
     ng(`data-ratio が ${ratioCount} 件しかない（img.json は ${imageCount} 件）`);
   }
+
+  // .photo-col は JS で動的生成され data-astro-cid-* が付かないため、
+  // scoped セレクタになると縦 gap や flex: 1 1 0 が一切当たらない
+  const galleryCss = [
+    ...[...gallery.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]),
+    ...[...gallery.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="(\/[^"]+)"/g)]
+      .map((m) => m[1].replace(/^\/+/, ''))
+      .filter((p) => existsSync(distFile(p)))
+      .map((p) => readDist(p)),
+  ].join('\n');
+  const scopedPhotoCol = galleryCss.match(/\.photo-col\[data-astro-cid-[^\]]+\]/);
+  if (scopedPhotoCol) {
+    ng('.photo-col が scoped セレクタになっている（動的生成要素に CSS が当たらない）', [
+      scopedPhotoCol[0],
+    ]);
+  } else if (!/\.photo-col(?![-\w])/.test(galleryCss)) {
+    ng('.photo-col の CSS 定義が見つからない');
+  } else {
+    ok('.photo-col の CSS が scoped 属性なしで出力されている');
+  }
 }
 
 section('Speaking の表示順（date 降順）');
