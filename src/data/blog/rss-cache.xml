@@ -5,7 +5,7 @@
 	<atom:link href="https://aws.amazon.com/jp/blogs/news/author/yhiroaky/feed/" rel="self" type="application/rss+xml"/>
 	<link>https://aws.amazon.com/jp/blogs/news/</link>
 	<description/>
-	<lastBuildDate>Sat, 19 Dec 2026 03:57:01 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 22 Dec 2026 09:47:19 +0000</lastBuildDate>
 	<language>ja</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -13,6 +13,57 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>1 回のサインインで Kiro から複数の MCP サーバーにアクセスする</title>
+		<link>https://aws.amazon.com/jp/blogs/news/one-sign-in-mcp-servers/</link>
+		
+		<dc:creator><![CDATA[吉村 弘明]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 09:47:19 +0000</pubDate>
+				<category><![CDATA[Developer Tools]]></category>
+		<category><![CDATA[Kiro]]></category>
+		<guid isPermaLink="false">184cdb4290e4731b22b5125ce71cd6b478f9dfb6</guid>
+
+					<description>Kiro のエンタープライズ管理認可 (EMA) を使うと、職場のアカウントで 1 回サインインするだけで、サポートされている複数の MCP サーバーにアクセスできます。Kiro が ID プロバイダーから MCP サーバーごとのグラントとアクセストークンを取得し、アクセスは組織のポリシーに従います。Kiro IDE と Kiro CLI でのサインイン手順も紹介します。</description>
+										<content:encoded>&lt;p&gt;本記事は、2026 年 12 月 21 日に Clare Liguori、Arundeep Nagaraj、Catherine Cao が公開した「&lt;a href="https://kiro.dev/blog/one-sign-in-mcp-servers/" target="_blank" rel="noopener noreferrer"&gt;Sign in once to access multiple MCP servers in Kiro&lt;/a&gt;」を翻訳したものです。&lt;/p&gt; 
+&lt;p&gt;デプロイの失敗を調査しているとします。Kiro に、課題管理ツールでインシデントを開き、クラウド環境でデプロイを調べ、チームのナレッジベースから関連するランブックを探すよう依頼します。Model Context Protocol (MCP) サーバーは、Kiro をこれらのアプリケーションやシステムに接続し、IDE や CLI から必要なツールやデータにアクセスできるようにします。&lt;/p&gt; 
+&lt;p&gt;しかし、MCP サーバーごとに、別々のサインインと同意画面が必要になることがあります。ブラウザーに切り替えて接続を承認し、Kiro に戻り、次のサーバーで同じことを繰り返します。デプロイの調査ではなく、認証の対応に時間を取られてしまいます。&lt;/p&gt; 
+&lt;p&gt;管理者にとっての課題は、開発者がチームに加わったりロールを変更したりしても、MCP へのアクセスを既存のアクセスポリシーと一致させ続けることです。開発者が個別に接続を承認する方法に頼らず、アクセスの可否を一元的に管理する必要があります。&lt;/p&gt; 
+&lt;p&gt;&lt;span id="more-203679"&gt;&lt;/span&gt;&lt;/p&gt; 
+&lt;h2 id="one-sign-in-for-your-organizations-mcp-servers"&gt;組織の MCP サーバーへのサインインは 1 回で完了&lt;/h2&gt; 
+&lt;p&gt;Kiro のエンタープライズ管理認可 (enterprise-managed authorization、EMA) を使うと、職場のアカウントで 1 回サインインするだけで、サポートされている複数の MCP サーバーにアクセスできます。このサインインは、Kiro 自体へのサインインとは別のものです。組織が設定し、アクセスを許可した MCP サーバーについては、サインインが有効である間、Kiro が認可のやり取りを処理するため、サーバーごとに対話的にサインインする必要はありません。&lt;/p&gt; 
+&lt;p&gt;管理者は、既存のユーザーポリシーとグループポリシーを使い、組織の ID プロバイダー (IdP) を通じてアクセスを管理します。開発者が実行できる操作は、引き続き接続先のシステムが決定します。EMA は MCP の認可フレームワークの拡張機能です。&lt;/p&gt; 
+&lt;div id="attachment_203684" style="width: 874px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-organization-sign-in-overview-1.png"&gt;&lt;img aria-describedby="caption-attachment-203684" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-organization-sign-in-overview-1.png" alt="エンタープライズ管理認可 (EMA) の仕組みを示した図。ユーザーは Kiro IDE または Kiro CLI から 1 回サインインする。(1) Kiro がユーザーを組織の ID プロバイダー (IdP) にサインインさせ、ID トークンを受け取る。(2) Kiro は、組織のポリシーで許可されていれば IdP が発行する、サーバーごとの短期間有効な署名付きグラント (ID-JAG) と ID トークンを交換する。(3) Kiro は、各サーバーの認可サーバーでグラントをアクセストークンに交換し、サーバーのツールを呼び出す。MCP サーバー A と B について、認可サーバーはグラントを検証し、許可されていればトークンを発行し、MCP サーバーが権限を適用する。各サービスは IdP が署名したグラントを信頼する。IdP は組織のポリシーを確認し、各サービスは独自のアクセスルールと権限を適用する" width="864" height="594" class="size-full wp-image-203684"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-203684" class="wp-caption-text"&gt;図 1. EMA の仕組み。IdP へのサインインは 1 回で、その後は MCP サーバーごとに個別のグラントとアクセストークンを取得します。&lt;/p&gt;
+&lt;/div&gt; 
+&lt;h2 id="how-ema-works-across-multiple-mcp-servers"&gt;複数の MCP サーバーにまたがる EMA の仕組み&lt;/h2&gt; 
+&lt;p&gt;この認可モデルは、図 1 の 2 つの MCP サーバー以外にも拡張できます。デプロイ失敗の調査に戻り、課題管理ツール、クラウドプラットフォーム、ナレッジベースの MCP サーバーがすべて EMA を使うように設定されているとします。Kiro が各接続を処理する流れは次のとおりです。&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;&lt;u&gt;ユーザーの ID を確立する：&lt;/u&gt;Kiro から組織の IdP にサインインします。MCP クライアントである Kiro は、ユーザーの ID を表す OpenID Connect (OIDC) の ID トークンを受け取ります。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;インシデントの詳細を取得する：&lt;/u&gt;Kiro は IdP に、課題管理ツール用の署名付きで短期間有効な Identity Assertion JWT Authorization Grant (ID-JAG) を要求します。ポリシーで許可されていれば、Kiro はそのグラントをアクセストークンに交換し、課題管理ツールの MCP サーバーを呼び出します。MCP サーバーはユーザーの権限を適用します。図 2 にこのやり取りの詳細を示します。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;デプロイを調べる：&lt;/u&gt;Kiro は同じ ID トークンを使い、クラウドプラットフォームの認可サーバー向けに別の ID-JAG を要求し、それを別のアクセストークンに交換して、クラウドプラットフォームの MCP サーバーを呼び出します。再度サインインすることなく、許可された範囲内でデプロイを調べられます。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;ランブックへのアクセスを確認する：&lt;/u&gt;ユーザーにナレッジベースへのアクセスが割り当てられていないとします。この場合、IdP がグラントの要求を拒否するため、Kiro は EMA でアクセストークンを取得できません。承認済みの他の 2 つの接続は引き続き利用できます。&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;div id="attachment_203685" style="width: 874px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-ema-multi-server-flow.png"&gt;&lt;img aria-describedby="caption-attachment-203685" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-ema-multi-server-flow.png" alt="3 つの MCP サーバーにまたがるエンタープライズ管理認可のシーケンス図。登場するのは、Kiro (MCP クライアント)、組織の IdP、認可サーバー A、課題管理ツールの MCP サーバー A、認可サーバー B、クラウドプラットフォームの MCP サーバー B。(1) ユーザーの ID を確立する: ユーザーがブラウザーからサインインし、IdP が OIDC の ID トークンを返す。(2) インシデントの詳細を取得する (認可済み): Kiro が ID トークンを提示して ID-JAG A を要求し、IdP がポリシーを確認して ID-JAG A を返す。Kiro は ID-JAG A を JWT ベアラーグラントとして認可サーバー A に提示し、認可サーバー A はグラントを検証してアクセストークン A を返す。Kiro はアクセストークン A を付けた MCP リクエストを MCP サーバー A に送り、MCP サーバー A はトークンを検証し、権限を適用して MCP レスポンスを返す。(3) デプロイを調べる (認可済み): IdP、認可サーバー B、MCP サーバー B との間で同じやり取りを行う。(4) ナレッジベースのランブックへのアクセスを確認する (拒否): Kiro が ID トークンを提示して ID-JAG C を要求するが、IdP はグラントを発行しない。ナレッジベース用のアクセストークンは発行されず、認可済みの接続 A と B は引き続き利用できる。認可サーバーの検出とトークンの更新は図に示していない。実線の矢印はリクエスト、破線の矢印はレスポンスを表す" width="864" height="784" class="size-full wp-image-203685"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-203685" class="wp-caption-text"&gt;図 2. Kiro が、利用を許可された MCP サーバーごとに個別のアクセストークンを取得する仕組みと、アクセスが拒否された場合の動作。&lt;/p&gt;
+&lt;/div&gt; 
+&lt;p&gt;1 回のサインインで、Kiro は接続された複数のサービスにまたがるエンドツーエンドのタスクを実行できます。開発者がサービスごとに個別に認証する必要はありません。各 MCP 接続の認可は、引き続き組織のアクセスポリシーと、基盤となるサービスが適用する権限によって管理されます。&lt;/p&gt; 
+&lt;p&gt;プロトコルの詳細については、&lt;a href="https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization" target="_blank" rel="noopener noreferrer"&gt;MCP Enterprise-Managed Authorization 拡張機能&lt;/a&gt;を参照してください。&lt;/p&gt; 
+&lt;h2 id="try-ema-in-kiro"&gt;Kiro で EMA を試す&lt;/h2&gt; 
+&lt;p&gt;管理者が EMA を設定し、アクセスを許可したら、どちらのクライアントからでもサインインできます。画面には組織サインインと表示されます。&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;u&gt;Kiro IDE：&lt;/u&gt;Kiro パネルの MCP Servers ビューを開き、&lt;u&gt;Organization sign-in&lt;/u&gt; 行の &lt;u&gt;Sign in&lt;/u&gt; を選択します。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;Kiro CLI：&lt;/u&gt;V3 セッションで &lt;code&gt;/mcp&lt;/code&gt; を開き、&lt;u&gt;org sign-in&lt;/u&gt; 行を選択して &lt;code&gt;Enter&lt;/code&gt; キーを押します。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;ブラウザーで職場のアカウントを使い、サインインを完了してください。Kiro IDE と Kiro CLI は、お使いのコンピューター上で同じ MCP 設定を共有しているため、どちらを使っても構いません。&lt;/p&gt; 
+&lt;p&gt;Okta を IdP の例、Jira と AWS を接続先のシステムの例として使う&lt;a href="https://kiro.dev/docs/guides/organization-sign-in-okta/" target="_blank" rel="noopener noreferrer"&gt;ステップバイステップガイド&lt;/a&gt;も用意しています。このガイドでは、2 つの MCP 接続を設定し、1 回のサインインでアクセスし、アプリケーションの割り当てを変更するとアクセスにどのような影響があるかをテストします。AWS 固有の詳細については、&lt;a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/enterprise-managed-authorization.html" target="_blank" rel="noopener noreferrer"&gt;Enterprise-managed authorization for AI agents&lt;/a&gt; を参照してください。&lt;/p&gt; 
+&lt;p&gt;EMA のサポートは、2026 年 11 月 17 日の &lt;a href="https://kiro.dev/changelog/cli/3-5/" target="_blank" rel="noopener noreferrer"&gt;Kiro CLI 3.5.0&lt;/a&gt; と、2026 年 11 月 18 日の &lt;a href="https://kiro.dev/changelog/ide/1-4-236/" target="_blank" rel="noopener noreferrer"&gt;Kiro IDE 1.4.236&lt;/a&gt; で導入されました。&lt;/p&gt; 
+&lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
+					
+		
+		
+			</item>
+		<item>
 		<title>Kiro の評価に使うベンチマークに潜む欠陥をどう見つけるか</title>
 		<link>https://aws.amazon.com/jp/blogs/news/hidden-defect-benchmarks/</link>
 		
@@ -73,7 +124,7 @@
  &lt;/tbody&gt; 
 &lt;/table&gt; 
 &lt;p&gt;バグ修正タスクで、エージェントの修正がすべてのテストに合格した例を考えます。トラジェクトリを見ると、エージェントは何もデバッグしていませんでした。コードを読む前にリポジトリの履歴を検索し、同じバグを修正した上流のコミットを見つけて、それを適用していたのです。環境にはすべての履歴が残っていたため、解答はタスク環境の中にありました。このスコアが測ったのは、エージェントがデバッグできるかどうかではなく、そのコミットを見つけられるかどうかでした (図 1 の最初の画像)。ほかの画像には、上の表にある残りの欠陥それぞれの例を示しています。&lt;/p&gt; 
-&lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-0-1.jpg"&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-0-1.jpg" alt="ロールアウトの例を欠陥の種類ごとに示す図。グレーダーは通常どおりのスコアを返すが、証拠はそのスコアが誤りであることを示す。「解答の漏洩」を選んだ状態" width="800" height="563" class="size-full wp-image-203324"&gt;&lt;/a&gt; 
+&lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-0-1.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-0-1.jpg" alt="ロールアウトの例を欠陥の種類ごとに示す図。グレーダーは通常どおりのスコアを返すが、証拠はそのスコアが誤りであることを示す。「解答の漏洩」を選んだ状態" width="800" height="563" class="size-full wp-image-203324"&gt;&lt;/a&gt; 
 &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-1-1.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-1-1.jpg" alt="ロールアウトの例を欠陥の種類ごとに示す図。グレーダーは通常どおりのスコアを返すが、証拠はそのスコアが誤りであることを示す。「隠れた要件」を選んだ状態" width="800" height="563" class="size-full wp-image-203325"&gt;&lt;/a&gt; 
 &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-2-1.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-2-1.jpg" alt="ロールアウトの例を欠陥の種類ごとに示す図。グレーダーは通常どおりのスコアを返すが、証拠はそのスコアが誤りであることを示す。「厳しすぎるテスト」を選んだ状態" width="800" height="563" class="size-full wp-image-203326"&gt;&lt;/a&gt; 
 &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-3-1.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/19/hidden-defect-benchmarks-defects-3-1.jpg" alt="ロールアウトの例を欠陥の種類ごとに示す図。グレーダーは通常どおりのスコアを返すが、証拠はそのスコアが誤りであることを示す。「弱いテストまたは抜け穴」を選んだ状態" width="800" height="563" class="size-full wp-image-203327"&gt;&lt;/a&gt; 
@@ -1081,84 +1132,6 @@
 &lt;p&gt;いいえ。サンドボックスは、承認済みのコマンドで実行できる操作が制限されています。&lt;/p&gt; 
 &lt;p&gt;ローカルサンドボックスは Kiro IDE と CLI で利用できます。設定の詳細やネットワークモードについては &lt;a href="https://kiro.dev/docs/sandbox/" target="_blank" rel="noopener noreferrer"&gt;local command sandbox docs&lt;/a&gt; を、&lt;code&gt;sandbox_network&lt;/code&gt; ルールについては &lt;a href="https://kiro.dev/docs/permissions/#sandbox-network-rules" target="_blank" rel="noopener noreferrer"&gt;permissions docs&lt;/a&gt; を参照してください。&lt;/p&gt; 
 &lt;p&gt;試すには、Kiro IDE 1.3 以降、または Kiro CLI 2.31 以降（ローカルの V3 セッション）にアップデートしてください。&lt;/p&gt; 
-&lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
-					
-		
-		
-			</item>
-		<item>
-		<title>ラップトップを閉じても、エージェントは動き続ける。cloud sessions で開発する</title>
-		<link>https://aws.amazon.com/jp/blogs/news/cloud-sessions/</link>
-		
-		<dc:creator><![CDATA[吉村 弘明]]></dc:creator>
-		<pubDate>Tue, 25 Aug 2026 03:41:20 +0000</pubDate>
-				<category><![CDATA[Artificial Intelligence]]></category>
-		<category><![CDATA[Developer Tools]]></category>
-		<category><![CDATA[Kiro]]></category>
-		<guid isPermaLink="false">3db6f7c01ec720e2b8d1a82c0b4a5618a5dde3b6</guid>
-
-					<description>Kiro の cloud sessions（preview）は、AI エージェントをクラウドのサンドボックスで動かす新機能です。ラップトップを閉じても作業は継続し、CLI、IDE、Web のどのクライアントからでも同じセッションに戻れます。本記事では、EC アプリへの決済 API 追加を題材に、有効化の手順、クラウドプロファイルによるスキル管理、そして Kiro CLI からの起動と再開までを実際の流れに沿って紹介します。</description>
-										<content:encoded>&lt;p&gt;本記事は、2026 年 8 月 18 日に Brian Beach が公開した「&lt;a href="https://kiro.dev/blog/cloud-sessions/" target="_blank" rel="noopener noreferrer"&gt;Close the laptop, keep the agent: building with cloud sessions&lt;/a&gt;」を翻訳したものです。&lt;/p&gt; 
-&lt;p&gt;Kiro は cloud sessions（preview）をリリースしました。これは、自分のマシンで AI エージェントを動かすときにずっと引っかかっていた 1 つの問題、つまりマシンそのものに縛られる問題を解決してくれます。cloud sessions を使えば、エージェントはラップトップではなくクラウドのサンドボックス上で動きます。エージェントはリポジトリをクローンし、作業をこなし、席にいるかどうかに関係なく走り続けます。ふたを閉じても、電車に飛び乗っても、まったく別のマシンに乗り換えても、セッションには何も影響ありません。Kiro Web を使ったことがある方には、この感覚は馴染みがあるはずです。今回新しいのは、これが CLI と IDE にも広がった点です。CLI、IDE、ブラウザーのどれからでも様子を確認して作業を再開できます。すべてが同じ場所に存在する 1 つのエージェントだからです。&lt;/p&gt; 
-&lt;p&gt;本記事では、実際のタスクを最初から最後まで見ていきます。すでに顧客、商品、注文の機能を備えた既存の EC アプリに、決済 API を追加するタスクです。私は Kiro CLI から作業を進めます。ここが自分にとっていちばん落ち着く場所だからです。ただし、ここで紹介する内容は IDE の Agent Focus Mode でもまったく同じように動きます。同じハーネス、同じエージェント、同じセッションで、好きな画面 (サーフェス) を選べます。&lt;/p&gt; 
-&lt;p&gt;&lt;span id="more-193445"&gt;&lt;/span&gt;&lt;/p&gt; 
-&lt;h2 id="turn-it-on-first"&gt;まずは有効化から&lt;/h2&gt; 
-&lt;p&gt;機能を探しに行く前に少しだけお知らせです。IDE では、Agent Focus Mode を開くとサイドバーに Cloud Session セクションが表示されます。CLI では、&lt;code&gt;--cloud&lt;/code&gt; フラグを付けて起動します。&lt;/p&gt; 
-&lt;p&gt;組織で IAM Identity Center を使っている場合は、Kiro プロファイルを設定した AWS アカウントで、管理者が &lt;strong&gt;Settings &amp;gt; Kiro Settings&lt;/strong&gt; から &lt;strong&gt;Cloud Sessions (Preview)&lt;/strong&gt; を有効化します。以前に &lt;strong&gt;Kiro Web (Preview)&lt;/strong&gt; を有効化していた組織では、Cloud Sessions もすでに有効化されているため、追加の操作は不要です。この 1 つのトグルで、Kiro Web、Agent Focus Mode、CLI の cloud sessions がまとめてカバーされます。詳細は &lt;a href="https://kiro.dev/docs/enterprise/governance/#cloud-sessions-governance" target="_blank" rel="noopener noreferrer"&gt;Cloud sessions governance&lt;/a&gt; を参照してください。&lt;/p&gt; 
-&lt;div style="width: 874px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/aws-console-enable.png"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/aws-console-enable.png" alt="AWS コンソールの Kiro Settings 画面。他の Kiro 管理オプションと並んで Cloud Sessions (Preview) のトグルが有効化されている様子。" width="864" height="306" class="size-full"&gt;&lt;/a&gt;
- &lt;p class="wp-caption-text"&gt;AWS コンソールの Kiro Settings 画面で Cloud Sessions (Preview) を有効化する。&lt;/p&gt;
-&lt;/div&gt; 
-&lt;p&gt;スイッチ 1 つで準備完了です。&lt;/p&gt; 
-&lt;h2 id="a-word-about-configuration"&gt;設定について一言&lt;/h2&gt; 
-&lt;p&gt;すでに触れたとおり、セッションはクラウドのサンドボックスで動きます。つまり、ローカルマシンの中まで見に行って設定を取ってくることはできません。たとえば、エージェントスキルがそうです。&lt;/p&gt; 
-&lt;p&gt;Kiro をローカルで実行すると、設定は 2 つの場所から読み込まれます。ワークスペース側の &lt;code&gt;.kiro/skills&lt;/code&gt; と、個人プロファイル側の &lt;code&gt;~/.kiro/skills/&lt;/code&gt; です。cloud sessions では、ワークスペースのスキルはリポジトリの中にあるので一緒に付いてきます。しかし、ローカルプロファイルのスキルは付いてきません。代わりに、セッションはクラウドプロファイルで定義したスキルを使います。クラウドプロファイルは Kiro Web で管理します。まだクラウドプロファイルを設定していなければ、まず &lt;a href="https://app.kiro.dev/" target="_blank" rel="noopener noreferrer"&gt;app.kiro.dev&lt;/a&gt; にアクセスして、そこでスキルを設定してください。私のプロファイルには「Python Coding Standards」というスキルを設定してあるので、どのマシンから始めてもエージェントがこのスキルを適用してくれます。&lt;/p&gt; 
-&lt;div style="width: 874px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/settings.png"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/settings.png" alt="Kiro Web の Skills 設定画面。Python Coding Standards スキルが一覧に表示され、Add skill ボタンが並んでいる様子。" width="864" height="585" class="size-full"&gt;&lt;/a&gt;
- &lt;p class="wp-caption-text"&gt;Kiro Web の Skills 設定画面。クラウドプロファイル側でスキルを管理する。&lt;/p&gt;
-&lt;/div&gt; 
-&lt;p&gt;ですから、クラウドでの作業に必要なスキルは、クラウドプロファイルに登録しておきましょう。ステアリングファイル、カスタムエージェント、その他 &lt;code&gt;.kiro/&lt;/code&gt; フォルダーに置くものについても同じです。&lt;/p&gt; 
-&lt;h2 id="fire-up-the-cli-and-grab-a-repo"&gt;CLI を立ち上げてリポジトリを取り込む&lt;/h2&gt; 
-&lt;p&gt;cloud session の起動は、フラグ 1 つで済みます。&lt;/p&gt; 
-&lt;pre&gt;&lt;code class="language-bash"&gt;kiro-cli chat --cloud&lt;/code&gt;&lt;/pre&gt; 
-&lt;p&gt;セッションが起動したら、&lt;code&gt;/repo&lt;/code&gt; を使って作業したいリポジトリを Kiro に伝えます。リポジトリは 1 つでも複数でも指定できるので、変更が複数のプロジェクトにまたがるときに便利です。今回は GitHub を使っていますが、GitLab も利用でき、同じセッション内でプロバイダーを混在させることもできます。ここでは &lt;code&gt;brianjbeach/fastapi-demo&lt;/code&gt; を選びます。&lt;/p&gt; 
-&lt;div style="width: 874px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/repo.png"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/repo.png" alt="Kiro CLI のリポジトリ選択画面。GitHub のリポジトリ一覧の中から brianjbeach/fastapi-demo がクローン対象として選ばれている様子。" width="864" height="374" class="size-full"&gt;&lt;/a&gt;
- &lt;p class="wp-caption-text"&gt;CLI の /repo コマンドで brianjbeach/fastapi-demo リポジトリを選択する。&lt;/p&gt;
-&lt;/div&gt; 
-&lt;p&gt;Kiro がリポジトリをサンドボックスにクローンし、開発の準備が整います。&lt;/p&gt; 
-&lt;h2 id="the-prompt-with-a-little-help-from-my-voice"&gt;プロンプト（音声機能の力を少し借りて）&lt;/h2&gt; 
-&lt;p&gt;何をしたいかを伝えましょう。プロンプトはこちらです。&lt;/p&gt; 
-&lt;blockquote&gt; 
- &lt;p&gt;EC アプリケーションに決済 API を追加してください。顧客が保留中の注文に対して支払えるようにします。決済には、金額、支払い方法、タイムスタンプを記録します。支払いが成功したら、注文のステータスは confirmed に遷移するようにしてください。&lt;/p&gt; 
-&lt;/blockquote&gt; 
-&lt;p&gt;これを全部タイプする代わりに、新しい音声機能を使いました。&lt;code&gt;/voice&lt;/code&gt; と入力してから、あとは声に出して話すだけで、Kiro が文字起こししてくれます。詳しくは &lt;a href="https://kiro.dev/docs/cli/voice/" target="_blank" rel="noopener noreferrer"&gt;voice docs&lt;/a&gt; で確認できます。キーボードを叩き続けなくても、意図をまるごと 1 段落分プロンプトに流し込める、なかなか気の利いた方法です。&lt;/p&gt; 
-&lt;div style="width: 708px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/prompt.gif"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/prompt.gif" alt="Kiro CLI で /voice コマンドを実行し、音声入力によって決済 API を追加するプロンプトが文字起こしされていくアニメーション。" width="698" height="248" class="size-full"&gt;&lt;/a&gt;
- &lt;p class="wp-caption-text"&gt;CLI で /voice コマンドを使い、音声プロンプトを文字起こしする様子（鮮明な動画は&lt;a href="https://kiro.dev/blog/cloud-sessions/" target="_blank" rel="noopener noreferrer"&gt;原文記事&lt;/a&gt;を参照）。&lt;/p&gt;
-&lt;/div&gt; 
-&lt;p&gt;ここからが良いところです。エージェントはクラウドで走り始めたので、私は自由の身です。エージェントが働いている間、私はジムに行ってこようと思います。&lt;/p&gt; 
-&lt;p&gt;というのは冗談で、実はジムには行きません。SNS を延々とスクロールして時間を溶かします。どちらにしても要点は変わりません。もう何もラップトップに縛られていない、ということです。&lt;/p&gt; 
-&lt;h2 id="check-in-from-anywhere"&gt;どこからでも様子を確認&lt;/h2&gt; 
-&lt;p&gt;セッションはクラウド上にあるので、どのクライアントからでも様子を確認できます。ちょっと Kiro Web に行って、進み具合を見てみましょう。&lt;/p&gt; 
-&lt;div style="width: 822px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/web.png"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/web.png" alt="Kiro Web で Payments API タスクを実行中のセッション画面。コンテキスト収集用のサブエージェントが動作中で、経過時間カウンターも表示されている。" width="812" height="1276" class="size-full"&gt;&lt;/a&gt;
- &lt;p class="wp-caption-text"&gt;Kiro Web から cloud session の進捗を確認する。&lt;/p&gt;
-&lt;/div&gt; 
-&lt;p&gt;ここが本当に自分のワークフローを変えたところです。セッションはマシンから完全に切り離されています。ラップトップのふたを少しだけ開けたまま「スリープしないでくれ」と祈りながら廊下を歩く必要はもうありません。長時間ジョブを生かしておくためだけに、空いているターミナルで &lt;code&gt;caffeinate&lt;/code&gt; を走らせておく必要もありません。「このパソコンには触らないで」の付箋を貼る必要もありません。作業はクラウドで行われ、そのままクラウドに残り、私がまったく別の場所にいる間もコツコツと進んでいきます。&lt;/p&gt; 
-&lt;h2 id="pick-it-back-up"&gt;続きから再開する&lt;/h2&gt; 
-&lt;p&gt;作業に戻る準備ができたら、いちばん手近なクライアントからまったく同じセッションを再開します。&lt;/p&gt; 
-&lt;p&gt;CLI からは、最初に起動したときと同じコマンドを使います。&lt;/p&gt; 
-&lt;pre&gt;&lt;code class="language-bash"&gt;kiro-cli chat --cloud --resume&lt;/code&gt;&lt;/pre&gt; 
-&lt;p&gt;あるいは IDE の Agent Focus Mode からも再開できます。cloud sessions パネルに、実行中および過去のセッションが一覧表示されます。そこからクリック 1 つでこのセッションに戻り、何が作られたかのサマリーを確認できます。&lt;/p&gt; 
-&lt;div style="width: 874px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/ide.png"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/20/ide.png" alt="Kiro IDE の cloud sessions パネル。再開したセッションで、エージェントによる Payments API 実装のサマリーとチャット入力欄が表示されている。" width="864" height="448" class="size-full"&gt;&lt;/a&gt;
- &lt;p class="wp-caption-text"&gt;IDE の Agent Focus Mode で cloud sessions パネルから同じセッションを再開する。&lt;/p&gt;
-&lt;/div&gt; 
-&lt;p&gt;完成した成果物はこちらです。新しい &lt;code&gt;payments.py&lt;/code&gt;、モデルとストアの更新、&lt;code&gt;POST /payments/&lt;/code&gt; エンドポイント、そして支払い成功後に confirmed へ遷移する注文。読み解くのに苦労するコードの山ではなく、そのままレビューできる PR です。私が席を外して別のことをしていた間に、頼んだとおりのものが仕上がっていました。&lt;/p&gt; 
-&lt;h2 id="wrapping-up"&gt;まとめ&lt;/h2&gt; 
-&lt;p&gt;cloud sessions は、セッションの起動方法としてはささやかな変化ですが、作業の感覚としては大きな変化をもたらします。エージェントは、ラップトップで面倒を見続けるプロセスではなくなり、CLI、IDE、Web、モバイルアプリのいずれからも触れる、クラウドでただ動き続ける存在になります。ある場所で起動し、別の場所で確認し、たどり着いたどこででも仕上げる。そんな流れが可能です。&lt;/p&gt; 
-&lt;p&gt;管理者に AWS コンソールで cloud sessions を有効化してもらい、クラウドプロファイルのスキルを整えたうえで、&lt;code&gt;kiro-cli --cloud&lt;/code&gt; で試してみてください。実際のタスクを起動したら、ラップトップを閉じて、その気持ち良さを味わってみてください。詳細は &lt;a href="https://kiro.dev/docs/cloud-sessions/" target="_blank" rel="noopener noreferrer"&gt;cloud sessions docs&lt;/a&gt; を参照してください。Cloud Sessions は US East (N. Virginia) の &lt;code&gt;us-east-1&lt;/code&gt; リージョンでのみ利用できます。&lt;/p&gt; 
 &lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
 					
 		

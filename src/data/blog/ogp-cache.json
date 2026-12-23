@@ -209,6 +209,12 @@
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/08/04/ogp.png",
     "publishedAt": "2026-08-05T09:43:36+09:00"
   },
+  "https://aws.amazon.com/jp/blogs/news/one-sign-in-mcp-servers/": {
+    "title": "1 回のサインインで Kiro から複数の MCP サーバーにアクセスする | Amazon Web Services",
+    "description": "Kiro のエンタープライズ管理認可 (EMA) を使うと、職場のアカウントで 1 回サインインするだけで、サポートされている複数の MCP サーバーにアクセスできます。Kiro が ID プロバイダーから MCP サーバーごとのグラントとアクセストークンを取得し、アクセスは組織のポリシーに従います。Kiro IDE と Kiro CLI でのサインイン手順も紹介します。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-ogp-1200x630.png",
+    "publishedAt": "2026-12-22T18:47:19+09:00"
+  },
   "https://aws.amazon.com/jp/blogs/news/opus-4-7/": {
     "title": "Opus 4.7 が Kiro で利用可能になりました | Amazon Web Services",
     "description": "Anthropic の最新モデル Claude Opus 4.7 が Kiro IDE および CLI に順次展開されました。Opus 4.6 の直接アップグレード版として、複雑で長時間にわたるタスクでのコーディング性能が向上し、複数ファイル・ツールにまたがるマルチステップ実装や自己検証機能を備えています。Kiro のスペック駆動開発との親和性も高く、大規模コードベースでの高忠実度な実装を実現します。",
