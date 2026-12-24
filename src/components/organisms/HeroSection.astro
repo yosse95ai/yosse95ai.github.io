@@ -13,13 +13,16 @@ const current = allCareer.find(c => c.data.endDate === null);
 >
   <!-- プロフィール写真 + 名前 -->
   <div class="flex items-center gap-4">
-    <div class="skeleton skeleton-img rounded-2xl shrink-0 w-[72px] h-[72px] shadow-[0_2px_8px_var(--color-shadow-md)]">
+    <div
+      class="overflow-hidden rounded-2xl skeleton skeleton-img shrink-0 w-[72px]"
+      style="box-shadow: 0 2px 8px var(--color-shadow-md);"
+    >
       <Image
         src={iconSrc}
         alt="プロフィール写真"
         width={144}
         height={144}
-        class="rounded-2xl object-cover w-full h-full"
+        class="w-full h-auto block"
       />
     </div>
     <div>
