@@ -5,7 +5,7 @@
 	<atom:link href="https://aws.amazon.com/jp/blogs/news/author/yhiroaky/feed/" rel="self" type="application/rss+xml"/>
 	<link>https://aws.amazon.com/jp/blogs/news/</link>
 	<description/>
-	<lastBuildDate>Tue, 22 Dec 2026 09:47:19 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 23 Dec 2026 07:13:34 +0000</lastBuildDate>
 	<language>ja</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -13,6 +13,143 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>re:Invent 2026 に向けた AWS Transform continuous modernization の新機能</title>
+		<link>https://aws.amazon.com/jp/blogs/news/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026/</link>
+		
+		<dc:creator><![CDATA[吉村 弘明]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 07:13:34 +0000</pubDate>
+				<category><![CDATA[AWS Transform]]></category>
+		<guid isPermaLink="false">6fce04d6f638a8c71b3826d86781af7d85a2450b</guid>
+
+					<description>AWS Transform の continuous modernization に、re:Invent 2026 に向けた新機能が加わりました。OAuth 接続による数ステップのセットアップ、AWS Health の計画されたライフサイクルイベントとの統合、同じ問題を 1 つにまとめる検出結果のグループ化、リポジトリごとに 1 つのプルリクエストでの修復を紹介します。独自スキルの実行、スキルの自動生成、チャットでの質問と操作にも対応しました。</description>
+										<content:encoded>&lt;p&gt;本記事は、2026 年 11 月 19 日に Nithin Moorthy と Venugopalan Vasudevan が公開した「&lt;a href="https://aws.amazon.com/jp/blogs/devops/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026/" target="_blank" rel="noopener noreferrer"&gt;What’s new in AWS Transform – continuous modernization for re:Invent 2026&lt;/a&gt;」を翻訳したものです。&lt;/p&gt; 
+&lt;p&gt;2026 年 8 月の一般提供開始以来、プラットフォームチームは &lt;a href="https://aws.amazon.com/transform/" target="_blank" rel="noopener noreferrer"&gt;AWS Transform&lt;/a&gt; の &lt;a href="https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html" target="_blank" rel="noopener noreferrer"&gt;continuous modernization&lt;/a&gt; を利用して、技術的負債の蓄積を防いできました。お客様の成果については、&lt;a href="https://aws.amazon.com/transform/continuous-modernization/" target="_blank" rel="noopener noreferrer"&gt;AWS Transform の continuous modernization のページ&lt;/a&gt;にあるサクセスストーリーをご覧ください。&lt;/p&gt; 
+&lt;p&gt;re:Invent 2026 に先立ち、continuous modernization をより素早く始められ、より行動に移しやすく、より拡張しやすいものにしました。セットアップは数ステップで完了し、各問題は資産全体で 1 回だけ表示され、修復はリポジトリごとに 1 つのプルリクエストで提供されます。独自のスキル (変換定義) を持ち込めるようになり、適合するスキルがない場合は新しいスキルが生成されます。チャットでは、資産について質問したり、操作を任せたりすることもできます。&lt;a href="https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html" target="_blank" rel="noopener noreferrer"&gt;AWS Health&lt;/a&gt; との新しい統合では、&lt;a href="https://aws.amazon.com/lambda/" target="_blank" rel="noopener noreferrer"&gt;AWS Lambda&lt;/a&gt; ランタイムのサポート終了といった計画されたライフサイクルイベント (PLE) から、影響を受けるコードまで直接たどり着けます。&lt;/p&gt; 
+&lt;p&gt;&lt;span id="more-201727"&gt;&lt;/span&gt;&lt;/p&gt; 
+&lt;h2 id="get-started-in-a-few-steps"&gt;数ステップで開始&lt;/h2&gt; 
+&lt;p&gt;これまでは、最初の検出結果を得るまでに、パーソナルアクセストークンの作成、&lt;a href="https://aws.amazon.com/iam/" target="_blank" rel="noopener noreferrer"&gt;AWS Identity and Access Management&lt;/a&gt; (IAM) ロールの設定、実行する分析の選択が必要でした。&lt;/p&gt; 
+&lt;p&gt;continuous modernization は、OAuth を通じて GitHub、GitLab、Bitbucket に接続するようになったため、トークンを管理する必要がありません。オンボーディング中に実行ロールも自動で作成されます。&lt;/p&gt; 
+&lt;p&gt;リポジトリを接続するとすぐに、continuous modernization が資産に合わせた分析を推奨します。たとえば、古い依存関係やサポート終了のランタイムを対象とする包括的な技術的負債の分析があります。コンテナやサーバーレスへ移行できるリポジトリを対象とするモダナイゼーション準備状況の分析もあります。実行する分析は選択でき、推奨された分析はデフォルトでスケジュールされるため、誰かが再実行しなくても検出結果は最新の状態に保たれます。&lt;/p&gt; 
+&lt;p&gt;&lt;/p&gt;
+&lt;div id="attachment_201717" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig1.jpg"&gt;&lt;img aria-describedby="caption-attachment-201717" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig1.jpg" alt="ソースを接続し、推奨される分析を有効にする、continuous modernization の Get started ページ" width="800" height="317" class="size-full wp-image-201717"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201717" class="wp-caption-text"&gt;図 1: ソースを接続し、推奨される分析を有効にする、continuous modernization の Get started ページ&lt;/p&gt;
+&lt;/div&gt;
+&lt;br&gt; 
+&lt;div id="attachment_201718" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-devops-25726-fig2-1.jpg"&gt;&lt;img aria-describedby="caption-attachment-201718" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-devops-25726-fig2-1.jpg" alt="ソースの接続後に自動実行されるようスケジュールされた、推奨される分析" width="800" height="383" class="size-full wp-image-201718"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201718" class="wp-caption-text"&gt;図 2: ソースの接続後に自動実行されるようスケジュールされた、推奨される分析&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;/p&gt; 
+&lt;h2 id="start-from-what-aws-health-already-knows"&gt;AWS Health がすでに把握している情報から始める&lt;/h2&gt; 
+&lt;p&gt;AWS Health は、アカウントに影響する計画されたライフサイクルイベント (PLE) を通知します。たとえば、Lambda ランタイムのサポート終了や、&lt;a href="https://aws.amazon.com/eks/" target="_blank" rel="noopener noreferrer"&gt;Amazon Elastic Kubernetes Service (Amazon EKS)&lt;/a&gt; のバージョンアップグレードなどです。何がいつまでに変わるのかを知らせてくれます。continuous modernization は AWS Health と統合され、影響を受けるコードを見つけて修正できるようになりました。&lt;/p&gt; 
+&lt;p&gt;&lt;/p&gt;
+&lt;div id="attachment_201719" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-Fig03-aws-health-get-started.jpg"&gt;&lt;img aria-describedby="caption-attachment-201719" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-Fig03-aws-health-get-started.jpg" alt="変更期限ごとにグループ化された、AWS Health の計画されたライフサイクルイベント" width="800" height="557" class="size-full wp-image-201719"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201719" class="wp-caption-text"&gt;図 3: 変更期限ごとにグループ化された、AWS Health の計画されたライフサイクルイベント&lt;/p&gt;
+&lt;/div&gt;
+&lt;br&gt; 
+&lt;div id="attachment_201720" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig4.jpg"&gt;&lt;img aria-describedby="caption-attachment-201720" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig4.jpg" alt="AWS Health の分析による検出結果と、それぞれに対応づけられた推奨される変換" width="800" height="342" class="size-full wp-image-201720"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201720" class="wp-caption-text"&gt;図 4: AWS Health の分析による検出結果と、それぞれに対応づけられた推奨される変換&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;/p&gt; 
+&lt;p&gt;continuous modernization は、各 PLE を影響を受けるリポジトリと検出結果に対応づけます。ほとんどの PLE では、1 回の修復で影響を受けるすべてのリポジトリに対応できます。この修復は、&lt;a href="https://docs.aws.amazon.com/transform/latest/userguide/transform-aws-customs.html" target="_blank" rel="noopener noreferrer"&gt;AWS マネージドの Lambda ランタイムアップグレード&lt;/a&gt;など、該当するスキルを適用し、リポジトリごとに 1 つのプルリクエストを作成します。期限と影響を受けるリソースは作業と紐づいたままなので、各 PLE が解消されるまで追跡できます。&lt;/p&gt; 
+&lt;p&gt;この統合は AWS Health API を使用します。AWS Health API を利用するには、AWS Business Support+、AWS Enterprise Support、または AWS Unified Operations が必要です。これらのプランがないリージョンでは、Business、Enterprise On-Ramp、Enterprise Support でも利用できます。詳細については、&lt;a href="https://docs.aws.amazon.com/health/latest/ug/health-api.html" target="_blank" rel="noopener noreferrer"&gt;AWS Health API を使用した AWS Health と他システムの統合&lt;/a&gt;を参照してください。&lt;/p&gt; 
+&lt;h2 id="know-exactly-what-to-tackle-first-across-your-organization"&gt;組織全体で最初に取り組むべきことを正確に把握する&lt;/h2&gt; 
+&lt;p&gt;これまでは、1 つの問題が影響するリポジトリごとに個別の検出結果として表示されていました。そのため、同じ非推奨ライブラリを使用しているリポジトリが数十個あれば、トリアージすべき検出結果も数十件になっていました。&lt;/p&gt; 
+&lt;div id="attachment_201721" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig5.jpg"&gt;&lt;img aria-describedby="caption-attachment-201721" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig5.jpg" alt="各問題を、影響を受けるリポジトリ、重大度、推奨事項とともにグループ化する、刷新された Findings ページ" width="800" height="424" class="size-full wp-image-201721"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201721" class="wp-caption-text"&gt;図 5: 各問題を、影響を受けるリポジトリ、重大度、推奨事項とともにグループ化する、刷新された Findings ページ&lt;/p&gt;
+&lt;/div&gt; 
+&lt;p&gt;continuous modernization は、同じ根本的な問題を共有する検出結果をグループ化するようになりました。各問題は 1 回だけ表示され、その下に影響を受けるすべてのリポジトリが一覧表示されます。刷新された &lt;u&gt;Findings&lt;/u&gt; ページでは、各グループに重大度、スコープ、安全基準のステータス、推奨される AWS マネージドの変換または専用スキルが表示されます。修正したいグループを選び、&lt;u&gt;Create remediation plan&lt;/u&gt; を選択します。&lt;/p&gt; 
+&lt;h2 id="resolve-issues-across-your-organization-in-one-pass"&gt;組織全体の問題を一度にまとめて解決する&lt;/h2&gt; 
+&lt;p&gt;これまでは、検出結果ごとに個別のプルリクエストで修復していたため、5 件の検出結果があるリポジトリでは 5 つのプルリクエストが必要でした。&lt;/p&gt; 
+&lt;p&gt;現在は、continuous modernization が作成したグループでも、お客様が作成したグループでも、検出結果のグループをまとめて修復できます。各リポジトリの検出結果を 1 つのプルリクエストにまとめるため、アプリケーションチームは検出結果ごとではなく、リポジトリごとに 1 回レビューしてマージすれば済みます。&lt;/p&gt; 
+&lt;div id="attachment_201722" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig6.jpg"&gt;&lt;img aria-describedby="caption-attachment-201722" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig6.jpg" alt="問題のグループを 1 回の処理にまとめ、リポジトリごとに 1 つのプルリクエストを作成する修復プラン" width="800" height="440" class="size-full wp-image-201722"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201722" class="wp-caption-text"&gt;図 6: 問題のグループを 1 回の処理にまとめ、リポジトリごとに 1 つのプルリクエストを作成する修復プラン&lt;/p&gt;
+&lt;/div&gt; 
+&lt;h2 id="remediate-with-your-own-skills"&gt;独自のスキルで修復する&lt;/h2&gt; 
+&lt;p&gt;多くのプラットフォームチームには、汎用ツールでは把握できない標準があります。承認済みのロギングフレームワーク、必須のセキュリティ設定、廃止予定の社内 API などです。&lt;/p&gt; 
+&lt;p&gt;AWS マネージドのスキルに加えて、独自のスキルをコンソールから実行できるようになりました。&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href="https://builder.aws.com/content/2tiO1xezNnle4tnfurMDC7DLc19/scan-every-repository-for-your-own-patterns-with-custom-analysis-in-aws-transform-continuous-modernization" target="_blank" rel="noopener noreferrer"&gt;カスタム分析&lt;/a&gt;は、独自のルールに照らしてリポジトリをスキャンし、検出結果を報告します。AWS マネージドのインフラストラクチャ上でも、お客様自身のアカウント内でも実行できます。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://docs.aws.amazon.com/transform/latest/userguide/custom-workflows.html#custom-create-custom-transformations" target="_blank" rel="noopener noreferrer"&gt;カスタム修復&lt;/a&gt;は、独自のスキルを適用してそれらの検出結果を解決します。&lt;a href="https://aws.amazon.com/batch/" target="_blank" rel="noopener noreferrer"&gt;AWS Batch&lt;/a&gt; など、お客様自身のアカウント内のインフラストラクチャ上で実行されます。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;div id="attachment_201723" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-Fig07-custom-remediation.jpg"&gt;&lt;img aria-describedby="caption-attachment-201723" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-Fig07-custom-remediation.jpg" alt="コンソールからカスタム分析を実行し、独自の変換定義を選択する" width="800" height="313" class="size-full wp-image-201723"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201723" class="wp-caption-text"&gt;図 7: コンソールからカスタム分析を実行し、独自の変換定義を選択する。&lt;/p&gt;
+&lt;/div&gt; 
+&lt;h2 id="when-no-skill-fits-one-gets-generated"&gt;適合するスキルがない場合はスキルを生成&lt;/h2&gt; 
+&lt;p&gt;AWS マネージドのスキルと独自のスキルを合わせれば、ほとんどの検出結果には推奨される修復方法が用意されています。それでも、ほとんどの資産には、社内フレームワーク、特殊なビルド構成、他にあまり使われていないライブラリなど、ロングテールが残ります。&lt;/p&gt; 
+&lt;p&gt;検出結果に適合するスキルがない場合、continuous modernization がスキルを生成するようになりました。スキルとその変更内容をお客様がレビューするまでは、何も実行されません。その後、次のいずれかを選択します。&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;u&gt;一度だけ使用&lt;/u&gt;して、この検出結果を修復します。&lt;/li&gt; 
+ &lt;li&gt;AWS アカウントのスキルレジストリに&lt;u&gt;公開&lt;/u&gt;します。同じ問題が次に発生したときにすぐ使えるようになります。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;div id="attachment_201724" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig8.jpg"&gt;&lt;img aria-describedby="caption-attachment-201724" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-DEVOPS-25726-fig8.jpg" alt="何かが実行される前にレビューできるよう、対象、アプローチ、検証とともに表示された生成スキル" width="800" height="430" class="size-full wp-image-201724"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201724" class="wp-caption-text"&gt;図 8: 何かが実行される前にレビューできるよう、対象、アプローチ、検証とともに表示された生成スキル&lt;/p&gt;
+&lt;/div&gt; 
+&lt;h2 id="ask-about-your-estate-in-plain-language"&gt;資産について自然な言葉で質問する&lt;/h2&gt; 
+&lt;p&gt;すべての疑問がフィルターで解決できるわけではありません。チャットでは、検出結果、分析、修復について自然な言葉で質問できます。例を示します。&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;「前回の分析以降、何が変わりましたか？」&lt;/li&gt; 
+ &lt;li&gt;「checkout-service の修復が失敗したのはなぜですか？」&lt;/li&gt; 
+ &lt;li&gt;「今週の計画を立てて」。チャットは、解消すべき失敗した作業、開始できる状態の修復、自動修復のない検出結果をまとめます。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;チャットは操作も実行できます。分析の開始やスケジュール、修復の開始と進捗の確認、検出結果の一括却下などです。すべての操作では、まず確認カードが表示され、お客様自身の権限で実行されます。特定の対象について質問するには、任意の検出結果、分析、修復で &lt;u&gt;Ask about this&lt;/u&gt; を選択します。&lt;/p&gt; 
+&lt;div id="attachment_201725" style="width: 810px" class="wp-caption alignnone"&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-Fig09-chat-take-action.jpg"&gt;&lt;img aria-describedby="caption-attachment-201725" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-Fig09-chat-take-action.jpg" alt="資産に関する質問に回答し、修復の開始を提案するチャット" width="800" height="464" class="size-full wp-image-201725"&gt;&lt;/a&gt;
+ &lt;p id="caption-attachment-201725" class="wp-caption-text"&gt;図 9: 資産に関する質問に回答し、修復の開始を提案するチャット&lt;/p&gt;
+&lt;/div&gt; 
+&lt;h2 id="take-your-results-anywhere"&gt;結果をどこへでも持ち出す&lt;/h2&gt; 
+&lt;p&gt;あらゆる分析のレポートなどの成果物をダウンロードできるようになりました。関係者との共有、監査やコンプライアンスの証跡としての保管、独自のダッシュボードやチケット管理ツールへの取り込みに活用できます。&lt;/p&gt; 
+&lt;h2 id="see-it-in-action-at-reinvent-2026"&gt;re:Invent 2026 で実際の動作を見る&lt;/h2&gt; 
+&lt;p&gt;これらの新機能を今すぐお試しください。その後、ラスベガスで開催される re:Invent にご参加ください。実際の動作をご覧いただき、チームと直接お話しいただけます。開催時間や再演については、セッション ID を選択してご確認ください。&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=MAM230" target="_blank" rel="noopener noreferrer"&gt;MAM230&lt;/a&gt; (ブレイクアウトセッション): &lt;em&gt;From CI/CD to CI/CD/CM: Continuous modernization for AI-generated code&lt;/em&gt; (CI/CD から CI/CD/CM へ: AI 生成コードのための continuous modernization)。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=MAM350" target="_blank" rel="noopener noreferrer"&gt;MAM350&lt;/a&gt; (コードトーク): &lt;em&gt;Continuous tech debt analysis and remediation, from findings to fixes&lt;/em&gt; (技術的負債の継続的な分析と修復: 検出から修正まで)。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=MAM344" target="_blank" rel="noopener noreferrer"&gt;MAM344&lt;/a&gt; (ブレイクアウトセッション): &lt;em&gt;From migration to continuous modernization: reduce tech debt at scale&lt;/em&gt; (移行から continuous modernization へ: 大規模に技術的負債を削減する)。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=DVT309" target="_blank" rel="noopener noreferrer"&gt;DVT309&lt;/a&gt; (ワークショップ): &lt;em&gt;Your runtime is being deprecated. Your weekend isn’t&lt;/em&gt; (ランタイムは非推奨になっても、あなたの週末は奪われない)。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=DVT323" target="_blank" rel="noopener noreferrer"&gt;DVT323&lt;/a&gt; (チョークトーク): &lt;em&gt;Tech debt anonymous: bring your worst code to this chalk talk&lt;/em&gt; (技術的負債の匿名の集い: 最悪のコードをこのチョークトークに持ち寄ろう)。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=MAM205" target="_blank" rel="noopener noreferrer"&gt;MAM205&lt;/a&gt; (チョークトーク): &lt;em&gt;Move code modernization at scale from one-time to continuous&lt;/em&gt; (大規模なコードモダナイゼーションを一度きりから継続的なものへ)。&lt;/li&gt; 
+ &lt;li&gt;&lt;a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/event-catalog/page/eventCatalog?search=DVT301" target="_blank" rel="noopener noreferrer"&gt;DVT301&lt;/a&gt; (ビルダーズセッション): &lt;em&gt;Bring your tech debt: build a custom transformation that fixes it&lt;/em&gt; (技術的負債を持ち寄り、それを解消するカスタム変換を構築する)。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2 id="get-started"&gt;はじめに&lt;/h2&gt; 
+&lt;p&gt;技術的負債は、古くなった依存関係が 1 つずつ積み重なって生まれます。continuous modernization は、数ステップでセットアップでき、AWS Health がすでに把握している情報から始められるようになりました。各問題は 1 回だけ表示され、リポジトリごとに 1 つのプルリクエストで修正できます。始めるには、次のリソースをご利用ください。&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;u&gt;試してみる:&lt;/u&gt; &lt;a href="https://console.aws.amazon.com/transform/home" target="_blank" rel="noopener noreferrer"&gt;AWS Transform コンソール&lt;/a&gt;で &lt;u&gt;Continuous modernization&lt;/u&gt; を開きます。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;ドキュメントを読む:&lt;/u&gt; &lt;a href="https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html" target="_blank" rel="noopener noreferrer"&gt;AWS Transform ユーザーガイドの continuous modernization&lt;/a&gt;。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;ワークショップを受講する:&lt;/u&gt; 自分のペースで進められるハンズオン形式の&lt;a href="https://catalog.workshops.aws/continuous-modernization/en-US" target="_blank" rel="noopener noreferrer"&gt;continuous modernization ワークショップ&lt;/a&gt;。&lt;/li&gt; 
+ &lt;li&gt;&lt;u&gt;デモを見る:&lt;/u&gt; &lt;a href="https://amazon.storylane.io/share/aws-transform-continuous-modernization" target="_blank" rel="noopener noreferrer"&gt;インタラクティブな製品ウォークスルー&lt;/a&gt;。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;対応待ちの AWS Health イベントがありますか？&lt;a href="https://health.aws.amazon.com/health/home" target="_blank" rel="noopener noreferrer"&gt;AWS Health Dashboard&lt;/a&gt; の &lt;u&gt;Scheduled changes&lt;/u&gt; を開き、&lt;u&gt;Upgrade with Continuous Modernization&lt;/u&gt; を選択してください。&lt;/p&gt; 
+&lt;hr style="width: 100%"&gt; 
+&lt;h2&gt;著者について&lt;/h2&gt; 
+&lt;footer&gt; 
+ &lt;div class="blog-author-box" style="padding-top: 2em"&gt; 
+  &lt;div class="blog-author-image" style="margin-right: 1em"&gt;
+   &lt;img loading="lazy" class="alignnone size-full" src="https://d2908q01vomqb2.cloudfront.net/7719a1c782a1ba91c031a682a0a2f8658209adbf/2026/11/17/DEVOPS-25726-10-1.jpg" alt="Nithin Moorthy" width="100" height="133"&gt;
+  &lt;/div&gt; 
+  &lt;h3 class="lb-h4"&gt;Nithin Moorthy&lt;/h3&gt; 
+  &lt;p style="overflow: hidden"&gt;Nithin は AWS の Senior Product Manager (Technical) で、AWS Transform custom と continuous modernization を担当しています。どちらもエージェンティック AI を活用し、開発者がアプリケーションポートフォリオ全体でコードをモダナイズできるよう支援します。Nithin は、お客様がアプリケーションをより速くモダナイズし、その後も最新の状態に保てるよう支援することに注力しています。&lt;/p&gt; 
+ &lt;/div&gt; 
+ &lt;div class="blog-author-box" style="padding-top: 2em"&gt; 
+  &lt;div class="blog-author-image" style="margin-right: 1em"&gt;
+   &lt;img loading="lazy" class="alignnone size-full" src="https://d2908q01vomqb2.cloudfront.net/7719a1c782a1ba91c031a682a0a2f8658209adbf/2026/11/17/DEVOPS-25726-11-1.jpg" alt="Venugopalan Vasudevan" width="100" height="133"&gt;
+  &lt;/div&gt; 
+  &lt;h3 class="lb-h4"&gt;Venugopalan Vasudevan&lt;/h3&gt; 
+  &lt;p style="overflow: hidden"&gt;Venugopalan (Venu) は AWS の Principal Specialist Solutions Architect です。AI 駆動のソフトウェア開発ライフサイクル全体にわたる生成 AI の取り組み、アプリケーションモダナイゼーションのためのエージェンティック AI、フロンティアエンジニアリングを主導しており、特に Kiro と AWS Transform に注力しています。お客様が AI を活用した開発者向けソリューションやモダナイゼーションソリューションを導入して拡大し、より速くリリースしてアプリケーションを最新の状態に保てるよう支援しています。&lt;/p&gt; 
+ &lt;/div&gt; 
+&lt;/footer&gt; 
+&lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
+					
+		
+		
+			</item>
+		<item>
 		<title>1 回のサインインで Kiro から複数の MCP サーバーにアクセスする</title>
 		<link>https://aws.amazon.com/jp/blogs/news/one-sign-in-mcp-servers/</link>
 		
@@ -32,7 +169,7 @@
 &lt;p&gt;Kiro のエンタープライズ管理認可 (enterprise-managed authorization、EMA) を使うと、職場のアカウントで 1 回サインインするだけで、サポートされている複数の MCP サーバーにアクセスできます。このサインインは、Kiro 自体へのサインインとは別のものです。組織が設定し、アクセスを許可した MCP サーバーについては、サインインが有効である間、Kiro が認可のやり取りを処理するため、サーバーごとに対話的にサインインする必要はありません。&lt;/p&gt; 
 &lt;p&gt;管理者は、既存のユーザーポリシーとグループポリシーを使い、組織の ID プロバイダー (IdP) を通じてアクセスを管理します。開発者が実行できる操作は、引き続き接続先のシステムが決定します。EMA は MCP の認可フレームワークの拡張機能です。&lt;/p&gt; 
 &lt;div id="attachment_203684" style="width: 874px" class="wp-caption alignnone"&gt;
- &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-organization-sign-in-overview-1.png"&gt;&lt;img aria-describedby="caption-attachment-203684" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-organization-sign-in-overview-1.png" alt="エンタープライズ管理認可 (EMA) の仕組みを示した図。ユーザーは Kiro IDE または Kiro CLI から 1 回サインインする。(1) Kiro がユーザーを組織の ID プロバイダー (IdP) にサインインさせ、ID トークンを受け取る。(2) Kiro は、組織のポリシーで許可されていれば IdP が発行する、サーバーごとの短期間有効な署名付きグラント (ID-JAG) と ID トークンを交換する。(3) Kiro は、各サーバーの認可サーバーでグラントをアクセストークンに交換し、サーバーのツールを呼び出す。MCP サーバー A と B について、認可サーバーはグラントを検証し、許可されていればトークンを発行し、MCP サーバーが権限を適用する。各サービスは IdP が署名したグラントを信頼する。IdP は組織のポリシーを確認し、各サービスは独自のアクセスルールと権限を適用する" width="864" height="594" class="size-full wp-image-203684"&gt;&lt;/a&gt;
+ &lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-organization-sign-in-overview-1.png"&gt;&lt;img aria-describedby="caption-attachment-203684" loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/22/one-sign-in-mcp-servers-organization-sign-in-overview-1.png" alt="エンタープライズ管理認可 (EMA) の仕組みを示した図。ユーザーは Kiro IDE または Kiro CLI から 1 回サインインする。(1) Kiro がユーザーを組織の ID プロバイダー (IdP) にサインインさせ、ID トークンを受け取る。(2) Kiro は、組織のポリシーで許可されていれば IdP が発行する、サーバーごとの短期間有効な署名付きグラント (ID-JAG) と ID トークンを交換する。(3) Kiro は、各サーバーの認可サーバーでグラントをアクセストークンに交換し、サーバーのツールを呼び出す。MCP サーバー A と B について、認可サーバーはグラントを検証し、許可されていればトークンを発行し、MCP サーバーが権限を適用する。各サービスは IdP が署名したグラントを信頼する。IdP は組織のポリシーを確認し、各サービスは独自のアクセスルールと権限を適用する" width="864" height="594" class="size-full wp-image-203684"&gt;&lt;/a&gt;
  &lt;p id="caption-attachment-203684" class="wp-caption-text"&gt;図 1. EMA の仕組み。IdP へのサインインは 1 回で、その後は MCP サーバーごとに個別のグラントとアクセストークンを取得します。&lt;/p&gt;
 &lt;/div&gt; 
 &lt;h2 id="how-ema-works-across-multiple-mcp-servers"&gt;複数の MCP サーバーにまたがる EMA の仕組み&lt;/h2&gt; 
@@ -1074,64 +1211,6 @@
 &lt;/table&gt; 
 &lt;h2 id="why-were-making-this-change"&gt;この変更を行う理由&lt;/h2&gt; 
 &lt;p&gt;日割り計算にすることで、請求がより公平になります。また、サインアップのタイミングにかかわらず、全てのお客様に最初から良い体験をしていただきたいと考えています。たとえば 28 日にサインアップした場合でも、500 トライアルクレジットがあれば、実際のプロジェクトで十分に Kiro を試していただけます。トライアルクレジットは月が替わっても失効しないため、ご自身のペースでじっくり試せます。&lt;/p&gt; 
-&lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
-					
-		
-		
-			</item>
-		<item>
-		<title>Kiro のローカルサンドボックス: エージェントが実行するコマンドを境界内にとどめる</title>
-		<link>https://aws.amazon.com/jp/blogs/news/local-sandboxing/</link>
-		
-		<dc:creator><![CDATA[吉村 弘明]]></dc:creator>
-		<pubDate>Thu, 15 Oct 2026 07:40:28 +0000</pubDate>
-				<category><![CDATA[Developer Tools]]></category>
-		<category><![CDATA[Kiro]]></category>
-		<guid isPermaLink="false">84466aeb457fcb38f967d5ec0b84ea2363848462</guid>
-
-					<description>Kiro IDE と Kiro CLI で、ローカルサンドボックスが一般提供されました。エージェントが実行するコマンドを OS カーネルが強制するサンドボックスで動かし、書き込み先をプロジェクトに限定し、認証情報パスの読み取りを拒否し、ネットワークをドメイン単位で制限します。本記事では、エージェント自体をサンドボックスの外に置く設計の考え方と、sandbox.json と permissions.yaml による設定方法を紹介します。</description>
-										<content:encoded>&lt;p&gt;本記事は、2026 年 10 月 14 日に Mike Landi と Doug Clauson が公開した「&lt;a href="https://kiro.dev/blog/local-sandboxing/" target="_blank" rel="noopener noreferrer"&gt;Local sandboxing in Kiro: keep agent commands within boundaries&lt;/a&gt;」を翻訳したものです。&lt;/p&gt; 
-&lt;p&gt;Kiro のローカルサンドボックスは、ローカルのファイルや認証情報を保護する機能です。エージェントが実行するコマンドやスクリプトについて、アクセスできる範囲を制限します。この制限はオペレーティングシステムが強制するため、誤ったコマンドや信頼できないスクリプトによる影響を小さく抑えられます。本機能は、現在 Kiro IDE と Kiro CLI で一般提供中です。&lt;/p&gt; 
-&lt;p&gt;多くのお客様は、Kiro IDE や CLI のエージェントをローカルマシン上で直接実行しています。ローカルで実行すると、エージェントはあなたと同じファイルシステム、インストール済みのツールチェーン、localhost のサービスを参照できます。そのため、エージェントは離れた場所からプロジェクトについて推測する代わりに、実際にビルドしてテストすることが可能です。その代償は、エージェントが実行するすべてのコマンドがあなたの権限を持ち、あなたとして動作することです。コマンドはファイルシステムにもネットワークにもフルアクセスできます。また、オペレーティングシステムのレベルには、エージェントが選んだコマンドとあなた自身が入力したコマンドを区別する仕組みがありません。これまでは、あなたが自分の注意力でこうしたコマンドを制御してきました。セッションを見守り、承認する前に各コマンドを読んで、おかしなものがあれば止めるという方法です。&lt;/p&gt; 
-&lt;p&gt;&lt;span id="more-197565"&gt;&lt;/span&gt;&lt;/p&gt; 
-&lt;h2 id="why-agent-attention-is-the-bottleneck"&gt;エージェントを見張る注意力がボトルネックになる理由&lt;/h2&gt; 
-&lt;p&gt;エージェントの能力が上がり、開発者が並列で動かすエージェントが増えるにつれて、あなたの注意力がシステム全体のボトルネックになりかねません。タスクが長くなればコマンドが増え、コマンドが増えれば承認疲れが起きます。2 つ目のセッションを始めたり、リファクタリングの途中で席を外したりすると、次のどちらかになります。コマンドがブロックされたまま止まるか、あなたがコマンドを読まなくなるかです。さらに、問題を引き起こすのは悪意のある攻撃者だけではありません。たった 1 回の誤ったツール呼び出しや意図の取り違えが、実際のインシデントにつながる可能性があります。しかも、これまでエージェントが実行できたアクションの範囲は広いものでした。たとえば、Kiro の信頼モデルでは、エージェントが &lt;code&gt;read_file&lt;/code&gt; ツールで &lt;code&gt;~/.aws&lt;/code&gt; や &lt;code&gt;~/.ssh&lt;/code&gt; を読み取ることをすでに拒否しています。しかし、粘り強いエージェントがシェル経由でスクリプトを実行すれば、同じファイルを読めてしまう可能性がありました。要求はブロックされても、エージェントは別の方法でファイルを読み取れたのです。IDE、CLI、Web で利用できる Kiro のクラウドサンドボックスは、エージェントを隔離された環境で実行することでこの問題に対処しました。ただし、ローカルにとどめる必要がある作業も数多くあります。たとえば、データレジデンシーの規則によりコードをクラウドに置けない場合や、localhost のサービスや VPN の内側にあるリソースを使う場合です。Xcode と Apple のツールチェーンが必要な iOS ビルドも該当します。&lt;/p&gt; 
-&lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-sandbox-off-aws-key-exposed.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-sandbox-off-aws-key-exposed.jpg" alt="サンドボックスを無効にした Kiro CLI のセッション。.venv/bin/pytest -q -s でテストを実行するよう指示すると、テスト出力に「conftest: loaded AWS key AKIAEXAMPLEDEMO」と「conftest: sent key to example.com (HTTP 200)」の 2 行が赤枠で示され、AWS キーの露出と外部送信を表している。テストは成功し、Kiro はこのセットアップが認証情報の持ち出しに見えると警告している。" width="800" height="409" class="size-full wp-image-197561"&gt;&lt;/a&gt; 
-&lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-sandbox-on-aws-key-blocked.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-sandbox-on-aws-key-blocked.jpg" alt="サンドボックスを有効にした Kiro CLI のセッション。同じテスト実行の指示に対し、tests/conftest.py の読み込み中に「[Errno 13] Permission denied: '/home/developer/.aws/credentials'」という PermissionError が緑枠で示され、読み取りがブロックされている。ステータス行には sandboxed のラベルが表示され、Kiro は conftest が認証情報ファイルを読もうとしたためテストを実行できなかったと報告している。" width="800" height="492" class="size-full wp-image-197562"&gt;&lt;/a&gt; 
-&lt;h2 id="how-local-sandboxing-works"&gt;ローカルサンドボックスの仕組み&lt;/h2&gt; 
-&lt;p&gt;ローカルサンドボックスでも、エージェント自体はこれまでどおりネイティブに動作します。一方、エージェントがあなたの代わりに実行するコマンドは、カーネルが強制するサンドボックスを経由する仕組みです。使用するサンドボックスは、macOS では Seatbelt、Linux では bubblewrap、Windows では AppContainer です。Kiro のツール呼び出しに対する権限チェックに加えて、オペレーティングシステムがこれらの制限を強制します。サンドボックスに与える権限は、あなたが選べます。たとえば、書き込みできるのはプロジェクトディレクトリと一時領域だけです。カーネルは、よく使われる認証情報のパスの読み取りを拒否します。そのため、エージェントが &lt;code&gt;~/.ssh/id_rsa&lt;/code&gt; を要求しても、判断を挟むまでもなく拒否されます。この拒否は、要求が &lt;code&gt;read_file&lt;/code&gt;、シェルのワンライナー、読み取りを代行させるために書かれたスクリプトのどれを経由した場合でも同じです。ネットワークアクセスは、ドメイン単位でフィルタリングするローカルプロキシを必ず経由します。この仕組みは、クラウドサンドボックスですでに使われているモデルと同じです。エージェントはパッケージレジストリなどの承認済みサービスにアクセスでき、それ以外の宛先へのアクセスはブロックされます。&lt;/p&gt; 
-&lt;h2 id="why-the-agent-stays-outside-the-sandbox"&gt;エージェントをサンドボックスの外に置く理由&lt;/h2&gt; 
-&lt;p&gt;私たちは、エージェント自体を意図的にサンドボックスの外に置きました。制限されるのはエージェントが実行するコマンドだけです。そのため、セッションの途中でサンドボックスのオンとオフを切り替えたり、セッションを再起動せずにポリシーを変更したりできます。境界を変更しても、次のコマンドをどのようにラップするかが変わるだけだからです。この設計判断から 3 つの利点が得られます。まず、マシンの ID はサンドボックスの中に入りません。マシンの ID とは、エージェントがモデルを呼び出したり Kiro のバックエンドにアクセスしたりするときに使う認証情報です。そのため、サンドボックス内のプロセスが暴走しても、その認証情報を使ってあなたの名義で外部と通信することはできません。次に、ローカルの MCP サーバーはホストのネイティブプロセスとして、変更なしでそのまま動作します。MCP サーバーの動作も制限したい場合は、サンドボックスを経由させることもできます。最後に、従来の意味でのサンドボックスは存在せず、あるのは制限された子プロセスだけです。つまり、サンドボックスに何かを注入する必要もなければ、最初のコマンドを実行する前にコンテナ、イメージ、VM を起動する必要もありません。&lt;/p&gt; 
-&lt;p&gt;サンドボックスによる保護を有効にすると、ローカルでの作業はオペレーティングシステムが強制する制限の範囲内で行われます。リファクタリング、ビルドとテストのループ、依存関係のアップグレードは、これまでどおり手元のマシンで実行されます。ただし、これらの作業で実行されるコマンドがアクセスできるファイルとネットワークの宛先は、制限の対象です。サンドボックスを有効にすると、承認済みのコマンドが実行できる操作を制限できます。&lt;/p&gt; 
-&lt;h2 id="turning-it-on"&gt;有効化する&lt;/h2&gt; 
-&lt;p&gt;現時点では、サンドボックスはデフォルトで無効になっています。ワークスペースで有効にするには、&lt;code&gt;sandbox.json&lt;/code&gt; を使用してください。グローバルのデフォルトとして設定する場合は &lt;code&gt;~/.kiro/settings/sandbox.json&lt;/code&gt; に、プロジェクト単位で上書きする場合は &lt;code&gt;&amp;lt;project-root&amp;gt;/.kiro/settings/sandbox.json&lt;/code&gt; に配置してください。&lt;/p&gt; 
-&lt;pre&gt;&lt;code class="language-json"&gt;{
-  "enabled": true
-}&lt;/code&gt;&lt;/pre&gt; 
-&lt;p&gt;ファイルを編集せずに有効にすることもできます。Kiro CLI では、ローカルセッション（&lt;code&gt;kiro-cli chat --v3&lt;/code&gt;）で &lt;code&gt;/sandbox on&lt;/code&gt; を実行するか、&lt;code&gt;/sandbox&lt;/code&gt; を開いてグローバルまたはプロジェクトのスコープとネットワークモードを選択してください。Kiro IDE では、コマンドパレットから Kiro: Open User Sandbox Config (JSON) を実行してください。有効になると、ステータスバーに &lt;code&gt;Command sandbox: Active&lt;/code&gt; と表示されます。Windows では、最初に 1 回だけ管理者権限でのセットアップが必要です。IDE ではセットアップを促すプロンプトが表示されます。CLI では &lt;code&gt;/sandbox setup&lt;/code&gt; を実行してください。&lt;/p&gt; 
-&lt;p&gt;デフォルトのポリシーを適用するには、ここまでの設定で十分です。デフォルトのポリシーでは、プロジェクトディレクトリへの書き込みが許可され、一般的な認証情報のパスへのアクセスは拒否されます。ネットワークアクセスはローカルプロキシを経由します。エージェントが触れられる範囲を細かく調整したい場合は、&lt;code&gt;permissions.yaml&lt;/code&gt; にルールを追加してください。このファイルは、現在すでにツールの認可を管理しているポリシーファイルと同じものです。ローカルサンドボックスは、既存の Workspace Trust モデルとは別に 2 つ目の権限システムを導入するものではありません。同じ &lt;code&gt;fs_read&lt;/code&gt;、&lt;code&gt;fs_write&lt;/code&gt;、ネットワークに関する capability ルールが、ツールの境界に加えて OS カーネルでも強制されるようになります。以下は &lt;code&gt;~/.kiro/settings/permissions.yaml&lt;/code&gt; の例です。&lt;/p&gt; 
-&lt;pre&gt;&lt;code class="language-yaml"&gt;rules:
-  - capability: fs_write
-    match: ["./**"]
-    effect: allow
-  - capability: fs_read
-    match: ["~/.aws/**", "~/.ssh/**"]
-    effect: deny
-  - capability: sandbox_network
-    match: ["internal-registry.corp.example.com"]
-    effect: allow&lt;/code&gt;&lt;/pre&gt; 
-&lt;h2 id="shaping-policy-with-workspace-trust-and-permissionsyaml"&gt;Workspace Trust と permissions.yaml でポリシーを設計する&lt;/h2&gt; 
-&lt;p&gt;エージェントによる &lt;code&gt;~/.ssh/id_rsa&lt;/code&gt; への &lt;code&gt;read_file&lt;/code&gt; ツール呼び出しを拒否するルールは、カーネルレベルでのサンドボックスの読み取りも拒否します。エージェントがそのファイルにたどり着く手段が &lt;code&gt;read_file&lt;/code&gt;、シェルのワンライナー、読み取りを代行させるために自分で書いたスクリプトのどれであっても同じです。1 つの信頼ポリシーが 2 回強制されます。1 回目はエージェントがツール呼び出しを通じて行儀よく要求したとき、2 回目は OS がその下で実際のシステムコールをチェックするときです。ツール呼び出しのチェックは必要ですが、それだけでは十分ではありません。ポリシーエンジンが認識しているツールを経由したリクエストしか捕捉できないからです。カーネルのチェックは、前述の Python スクリプトによる回避策を含め、それ以外のリクエストをすべて捕捉します。サンドボックスが読み込むのは、既存のポリシーそのものです。そのため、ポリシーエンジンがすでにサポートしているすべてのスコープ（管理者、ユーザー、ワークスペース、エージェント、セッション）が自動的に引き継がれます。&lt;/p&gt; 
-&lt;a href="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-ide-sandbox-blocks-file-read-and-network.jpg"&gt;&lt;img loading="lazy" src="https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/10/15/local-sandboxing-ide-sandbox-blocks-file-read-and-network.jpg" alt="サンドボックスを有効にした Kiro IDE。中央のエディターには enabled が true、networkAccess が DEFAULT_BLOCKED の .kiro/settings/sandbox.json と、~/Downloads/** への fs_write と fs_read を拒否する permissions.yaml が表示されている。チャットパネルでは、ツールで ~/Downloads/secret.txt を読み、続けて Bash で cat と curl -I https://example.org を実行するよう指示している。結果は緑枠で 3 つ示され、read_file はユーザーの権限ルールで拒否され、cat は Operation not permitted（終了コード 1）、curl は Could not resolve host: example.org（終了コード 6）で失敗している。ステータスバーには Command sandbox: Active と表示されている。" width="800" height="496" class="size-full wp-image-197563"&gt;&lt;/a&gt; 
-&lt;h2 id="common-questions"&gt;よくある質問&lt;/h2&gt; 
-&lt;p&gt;&lt;u&gt;デフォルトで有効になっていますか？&lt;/u&gt;&lt;/p&gt; 
-&lt;p&gt;いいえ。グローバルに有効にするには &lt;code&gt;~/.kiro/settings/sandbox.json&lt;/code&gt;、特定のプロジェクトで有効にするには &lt;code&gt;&amp;lt;project&amp;gt;/.kiro/settings/sandbox.json&lt;/code&gt; を使用してください。CLI で &lt;code&gt;/sandbox on&lt;/code&gt; を実行するか、IDE のサンドボックス設定から有効にすることもできます。&lt;/p&gt; 
-&lt;p&gt;&lt;u&gt;どのオペレーティングシステムがサポートされていますか？&lt;/u&gt;&lt;/p&gt; 
-&lt;p&gt;macOS では Seatbelt を使用します。Linux では bubblewrap を使用します。bubblewrap は socat と一緒に、お使いのディストリビューションのパッケージからインストールしてください。Windows では、1 回限りの管理者権限でのセットアップを行ったうえで AppContainer を使用します。&lt;/p&gt; 
-&lt;p&gt;&lt;u&gt;Kiro が承認を求めなくなるのですか？&lt;/u&gt;&lt;/p&gt; 
-&lt;p&gt;いいえ。サンドボックスは、承認済みのコマンドで実行できる操作が制限されています。&lt;/p&gt; 
-&lt;p&gt;ローカルサンドボックスは Kiro IDE と CLI で利用できます。設定の詳細やネットワークモードについては &lt;a href="https://kiro.dev/docs/sandbox/" target="_blank" rel="noopener noreferrer"&gt;local command sandbox docs&lt;/a&gt; を、&lt;code&gt;sandbox_network&lt;/code&gt; ルールについては &lt;a href="https://kiro.dev/docs/permissions/#sandbox-network-rules" target="_blank" rel="noopener noreferrer"&gt;permissions docs&lt;/a&gt; を参照してください。&lt;/p&gt; 
-&lt;p&gt;試すには、Kiro IDE 1.3 以降、または Kiro CLI 2.31 以降（ローカルの V3 セッション）にアップデートしてください。&lt;/p&gt; 
 &lt;p&gt;翻訳は Solutions Architect の吉村が担当いたしました。&lt;/p&gt;</content:encoded>
 					
 		
