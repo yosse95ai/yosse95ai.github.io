@@ -269,6 +269,12 @@
     "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2025/10/30/teaching-kiro-new-tricks-with-agent-steering-and-mcp.png",
     "publishedAt": "2025-10-30T17:01:32+09:00"
   },
+  "https://aws.amazon.com/jp/blogs/news/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026/": {
+    "title": "re:Invent 2026 に向けた AWS Transform continuous modernization の新機能 | Amazon Web Services",
+    "description": "AWS Transform の continuous modernization に、re:Invent 2026 に向けた新機能が加わりました。OAuth 接続による数ステップのセットアップ、AWS Health の計画されたライフサイクルイベントとの統合、同じ問題を 1 つにまとめる検出結果のグループ化、リポジトリごとに 1 つのプルリクエストでの修復を紹介します。独自スキルの実行、スキルの自動生成、チャットでの質問と操作にも対応しました。",
+    "ogpImage": "https://d2908q01vomqb2.cloudfront.net/b3f0c7f6bb763af1be91d9e74eabfeb199dc1f1f/2026/12/03/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026-ogp.jpg",
+    "publishedAt": "2026-12-23T16:13:34+09:00"
+  },
   "https://aws.amazon.com/jp/blogs/news/which-kiro-app-should-i-pick/": {
     "title": "どの Kiro アプリを選べばいい？ | Amazon Web Services",
     "description": "Kiro は IDE、CLI、Web、Mobile、Kiro Crew という複数のアプリとして提供されるソフトウェアエンジニアリングエージェントです。これらは ACP（Agent Client Protocol）を介して単一のエージェントハーネスに接続する「玄関口」であり、どれかを選ぶのではなく作業や場面に応じて使い分けるのが正解です。本記事では、各アプリの特徴と成熟度、そして「今この瞬間に選ぶべきアプリ」を判断するためのフレームワークを解説します。",
@@ -296,7 +302,7 @@
   "https://github.com/aws-samples/dify-self-hosted-on-aws": {
     "title": "GitHub - aws-samples/dify-self-hosted-on-aws: Self-host Dify on AWS",
     "description": "Self-host Dify on AWS. Contribute to aws-samples/dify-self-hosted-on-aws development by creating an account on GitHub.",
-    "ogpImage": "https://opengraph.githubassets.com/0223115df1d84b6b6cfb26d16b1b3118a61506cbfc2cf3b5595e5822758e80b8/aws-samples/dify-self-hosted-on-aws",
+    "ogpImage": "https://opengraph.githubassets.com/ddbde79fbf18c35f00636107b2bda7f4fe2599026f26e25f3a77ade9041152a0/aws-samples/dify-self-hosted-on-aws",
     "publishedAt": null
   },
   "https://github.com/yosse95ai/permissions-for-kiro": {
